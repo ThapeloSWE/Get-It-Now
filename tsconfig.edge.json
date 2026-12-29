@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "plugins": [],
+    "incremental": false
+  },
+  "include": [
+    "supabase/functions/_shared/log.ts",
+    "supabase/functions/_shared/http.ts",
+    "supabase/functions/_shared/config.ts",
+    "supabase/functions/_shared/payments/*.ts",
+    "supabase/functions/payment-webhook/handler.ts",
+    "tests/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

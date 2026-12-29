@@ -1,0 +1,32 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #09090b; color: #f4f4f5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, footer { max-width: 1000px; margin: auto; padding: 22px; color: #a1a1aa; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid #27272a; font-size: .85rem; }
+.brand { color: white; font-size: 1.2rem; font-weight: 900; text-decoration: none; }
+.brand span, h1 span { color: #f87171; }
+main { max-width: 850px; margin: auto; padding: 48px 20px 72px; text-align: center; }
+.badge { display: inline-block; padding: 8px 14px; border: 1px solid #7f1d1d; border-radius: 30px; background: #300f13; color: #fca5a5; font-size: .85rem; }
+h1 { max-width: 720px; margin: 24px auto; font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1.08; letter-spacing: -.04em; }
+.intro { max-width: 630px; margin: 0 auto; color: #d4d4d8; line-height: 1.6; }
+.countdown { margin: 48px auto; max-width: 500px; }
+.countdown h2 { font-size: 1.15rem; }
+.countdown p, .signup p { color: #d4d4d8; font-size: .9rem; line-height: 1.5; }
+.timer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+.timer div { background: #18181b; border: 1px solid #3f3f46; border-radius: 14px; padding: 16px 3px; }
+.timer strong, .timer span { display: block; }
+.timer strong { font-size: clamp(1.5rem, 6vw, 2.2rem); }
+.timer span { margin-top: 4px; color: #a1a1aa; font-size: .7rem; text-transform: uppercase; }
+.signup { max-width: 450px; margin: auto; padding: 26px; border: 1px solid #3f3f46; border-radius: 24px; background: #18181b; }
+.signup h2 { margin: 0; }
+fieldset { display: flex; flex-direction: column; min-width: 0; margin: 24px 0 0; padding: 0; border: 0; text-align: left; }
+label { margin: 0 0 8px; font-size: .9rem; font-weight: 600; }
+input:not([type="checkbox"]), select { width: 100%; margin-bottom: 18px; padding: 13px; border: 1px solid #52525b; border-radius: 10px; background: #09090b; color: white; font: inherit; }
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #f87171; outline-offset: 3px; }
+.consent { display: flex; gap: 10px; align-items: flex-start; color: #d4d4d8; font-size: .85rem; line-height: 1.5; }
+.consent input { margin-top: 4px; }
+button, .button { display: inline-block; width: 100%; margin-top: 16px; padding: 15px; border: 0; border-radius: 10px; background: #dc2626; color: white; font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+#error { color: #fca5a5; }
+[hidden] { display: none !important; }
+footer { border-top: 1px solid #27272a; text-align: center; font-size: .75rem; }

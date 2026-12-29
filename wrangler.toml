@@ -1,0 +1,15 @@
+name = "get-it-now"
+main = ".open-next/worker.js"
+compatibility_date = "2026-12-23"
+compatibility_flags = ["nodejs_compat"]
+assets = { directory = ".open-next/assets", binding = "ASSETS" }
+
+[vars]
+NEXT_PUBLIC_SUPABASE_URL = ""
+NEXT_PUBLIC_SUPABASE_ANON_KEY = ""
+
+# Set secrets with Wrangler rather than adding them to this file:
+# wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+# wrangler secret put NEXT_PUBLIC_VAPID_PUBLIC_KEY
+# wrangler secret put VAPID_PRIVATE_KEY
+# wrangler secret put VAPID_SUBJECT

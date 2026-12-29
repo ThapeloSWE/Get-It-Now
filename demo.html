@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050505">
+    <title>GetIT — Jane Furse delivery demo</title>
+    <link rel="stylesheet" href="demo.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <a class="wordmark" href="#home" aria-label="GetIT home">Get<span>IT</span></a>
+        <button class="place" type="button"><span>Moripane</span><b>●</b></button>
+        <button class="menu-button" type="button" aria-label="Open menu">•••</button>
+      </header>
+
+      <main id="home">
+        <section class="home-screen screen">
+          <div class="search-wrap">
+            <label class="search">
+              <span>Search on GetIT...</span>
+              <b>⌕</b>
+              <input type="search" aria-label="Search on GetIT" placeholder="">
+            </label>
+          </div>
+
+          <div class="section-label"><span>Categories</span><a href="#vendors">View all</a></div>
+          <div class="categories">
+            <button type="button" class="category"><strong>☰</strong><span>Fast food</span></button>
+            <button type="button" class="category"><strong>♜</strong><span>Liquor</span></button>
+            <button type="button" class="category"><strong>♨</strong><span>Emergency gas</span></button>
+            <button type="button" class="category"><strong>▣</strong><span>Fuel</span></button>
+          </div>
+
+          <div class="section-label" id="vendors"><span>Nearby vendors</span><a href="#tracking">Map view</a></div>
+          <div class="vendor-list">
+            <article class="vendor-card vendor-kota">
+              <div class="vendor-copy"><h2>Ghost Kota</h2><p>Kotas &amp; Fast Food</p><span class="eta">⌁ 12 min</span></div>
+            </article>
+            <article class="vendor-card vendor-cafeteria">
+              <div class="vendor-copy"><h2>Kwena Cafeteria</h2><p>Traditional Dishes</p><span class="eta">⌁ 18 min</span></div>
+            </article>
+            <article class="vendor-card vendor-liquor">
+              <div class="vendor-copy"><h2>Mokatos Liquor</h2><p>Beer, Wine &amp; Spirits</p><span class="eta">⌁ 15 min</span></div>
+            </article>
+            <article class="vendor-card vendor-shell">
+              <div class="vendor-copy"><h2>Shell Garage <small>(24/7)</small></h2><p>Fuel, gas &amp; essentials</p><span class="eta">⌁ 20 min</span></div>
+            </article>
+          </div>
+
+          <a class="floating-cart" href="#checkout" aria-label="Open cart"><span>2</span> 🛒</a>
+        </section>
+
+        <section class="feature-grid">
+          <article class="feature emergency">
+            <div class="feature-top"><span class="back">←</span><span>Get<span>IT</span></span><small>Moripane ●</small></div>
+            <h2>Emergency gas</h2>
+            <div class="map map-emergency"><i class="map-pin">●</i><b>STRANDED CAR</b><span>+　·　╱╲　·　+</span></div>
+            <div class="location-note"><small>LOCATION</small><strong>Stranded near Moripane crossing</strong><span>White Polo</span></div>
+            <button class="red-button" type="button">Request emergency gas →</button>
+          </article>
+
+          <article class="feature tracking" id="tracking">
+            <div class="feature-top"><span class="live">Live tracking</span><small>EST: 14 MIN</small></div>
+            <h2>Moripane <b>●</b></h2>
+            <div class="map map-route"><span class="route"></span><b class="route-label shell-label">SHELL GARAGE</b><b class="route-label mokatos-label">MOKATOS 🍺</b><b class="route-label car-label">AVANZA (HEAVY LOAD)</b><i class="car">▰</i><i class="destination">●</i></div>
+            <div class="status-strip"><span>ACCEPTED → PUMPING GAS</span><b>EN ROUTE</b></div>
+            <div class="cargo"><small>CARGO: MULTI-STOP HEAVY LOAD</small><span>☑ Gas　☑ Liquor</span></div>
+            <button class="call-button" type="button">⌕ Call driver</button>
+          </article>
+
+          <article class="feature checkout-feature" id="checkout">
+            <div class="feature-top"><span class="back">←</span><span>Get<span>IT</span></span><small>Moripane ●</small></div>
+            <h2>Multi-node checkout <em>3 stops</em></h2>
+            <div class="node-card">
+              <strong>Multi-node cart</strong>
+              <div class="node"><i>01</i><span>Ghost Kota<small>1x Ghost Kota Meal</small></span><b>R95.00</b></div>
+              <div class="node"><i>02</i><span>Mokatos<small>1x Premium Liquor</small></span><b>R295.00</b></div>
+              <div class="node"><i>03</i><span>Shell Garage<small>1x 5L Unleaded Petrol</small></span><b>R145.00</b></div>
+            </div>
+            <div class="delivery-calc"><strong>Tiered delivery calculator</strong><span>Base Delivery (Stop 1): <b>R25.00</b></span><span>Multi-Stop Add-on (Stop 2): <b>+R15.00</b></span><span>Multi-Stop Add-on (Stop 3): <b>+R15.00</b></span><strong class="accent">Delivery Total: <b>R55.00</b></strong></div>
+            <div class="grand-total"><span>Subtotal <b>R535.00</b></span><span>Multi-Node Delivery <b>R55.00</b></span><strong>Grand total: <b>R590.00</b></strong></div>
+            <button class="red-button" type="button">Checkout →</button>
+          </article>
+        </section>
+      </main>
+
+      <footer><span>Get<span>IT</span></span><span>Jane Furse, South Africa</span><span>Digital payments only · Ozow / Stitch</span></footer>
+    </div>
+  </body>
+</html>

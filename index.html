@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Register interest in Get It Now as a customer, vendor or driver.">
+  <title>Get It Now | Early access</title>
+  <link rel="stylesheet" href="early-access.css">
+  <script type="module" src="early-access.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="./">GET IT <span>NOW</span></a><span>Jane Furse, Limpopo</span></header>
+  <main>
+    <div class="badge">Starting in Jane Furse, Limpopo</div>
+    <h1>Get more from your <span>local community.</span></h1>
+    <p class="intro">Get It Now is being built to connect customers, local vendors and drivers. Register your interest for updates on early access.</p>
+    <section class="countdown" aria-labelledby="countdown-title">
+      <h2 id="countdown-title">Countdown to 29 November 2026</h2>
+      <p>00:00 South African Standard Time. Registration remains open after the countdown.</p>
+      <div class="timer" aria-label="Time remaining">
+        <div><strong id="days">--</strong><span>Days</span></div>
+        <div><strong id="hours">--</strong><span>Hours</span></div>
+        <div><strong id="minutes">--</strong><span>Minutes</span></div>
+        <div><strong id="seconds">--</strong><span>Seconds</span></div>
+      </div>
+      <p id="countdown-status" role="status"></p>
+    </section>
+    <section class="signup" aria-labelledby="signup-title">
+      <h2 id="signup-title">Register your interest</h2>
+      <p>Tell us how you would like to take part.</p>
+      <form id="signup-form">
+        <fieldset id="signup-fields">
+          <label for="full-name">Full name</label>
+          <input id="full-name" name="fullName" autocomplete="name" minlength="2" maxlength="120" required>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <label for="phone">WhatsApp phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" minlength="10" maxlength="25" placeholder="+27 71 234 5678" required>
+          <label for="role">I am joining as a</label>
+          <select id="role" name="role" required>
+            <option value="" selected disabled>Select a role</option>
+            <option value="customer">Customer</option>
+            <option value="vendor">Vendor or service provider</option>
+            <option value="driver">Driver</option>
+          </select>
+          <label for="district">District or province</label>
+          <input id="district" name="district" minlength="2" maxlength="120" placeholder="e.g. Sekhukhune, Limpopo" required>
+          <label class="consent"><input name="consent" type="checkbox" required> <span>I agree to Get It Now using these details to contact me about early access.</span></label>
+          <p id="offline" role="status" hidden>Offline mode: a network connection is required to register.</p>
+          <p id="error" role="alert" hidden></p>
+          <button id="submit" type="submit">Register for early access</button>
+        </fieldset>
+      </form>
+      <div id="success" role="status" hidden>
+        <h3>Thank you for registering</h3>
+        <p>Your interest has been saved. Registration does not guarantee a place or launch date.</p>
+        <a id="whatsapp" class="button" href="https://wa.me/27813758783?text=Hello%2C%20I%20have%20registered%20my%20business%20for%20Get%20It%20Now%20early%20access." target="_blank" rel="noopener noreferrer" hidden>Continue on WhatsApp</a>
+      </div>
+      <noscript><p>JavaScript is required to register and display the countdown.</p></noscript>
+    </section>
+  </main>
+  <footer>Get It Now &middot; Jane Furse, South Africa</footer>
+</body>
+</html>

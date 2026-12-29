@@ -1,0 +1,22 @@
+[auth]
+site_url = "https://getitnow.org.za"
+additional_redirect_urls = [
+  "https://getitnow.org.za/**",
+  "http://localhost:3000/**",
+  "http://127.0.0.1:3000/**"
+]
+
+[functions.dispatch-order]
+verify_jwt = false
+
+[functions.dispatch-respond]
+verify_jwt = false
+
+[functions.verify-delivery-pin]
+verify_jwt = false
+
+[functions.payment-webhook]
+verify_jwt = false
+
+[functions.early-access]
+verify_jwt = false

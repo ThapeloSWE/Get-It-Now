@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Shop local stores, book trusted services and get what you need delivered with Get It Now.">
+  <title>Get It Now | Local marketplace and delivery</title>
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("get-it-theme") === "light" ? "light" : "dark";
+    } catch {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-main">
+      <a class="brand" href="#top" aria-label="Get It Now home"><span>GET IT</span><b>NOW</b></a>
+      <label class="town-picker">
+        <span aria-hidden="true">⌖</span>
+        <select id="town-select" aria-label="Choose your town">
+          <option>Jane Furse</option>
+          <option>Groblersdal</option>
+          <option>Steelpoort</option>
+          <option>Lebowakgomo</option>
+          <option>Burgersfort</option>
+          <option>Polokwane</option>
+          <option>Makhado</option>
+          <option>Pretoria</option>
+          <option>Johannesburg</option>
+        </select>
+      </label>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#stores">Stores</a>
+        <a href="#services">Services</a>
+        <a href="#deals">Deals</a>
+        <a href="#help">Help</a>
+      </nav>
+      <button class="icon-button theme-button" id="theme-button" type="button" aria-label="Switch to light mode">☼</button>
+      <button class="cart-button" type="button" data-open-cart>Cart <span id="cart-count">0</span></button>
+      <button class="icon-button menu-button" id="menu-button" type="button" aria-expanded="false"
+        aria-controls="mobile-menu" aria-label="Open navigation">☰</button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="#stores">Stores</a><a href="#services">Services</a><a href="#deals">Deals</a><a href="#help">Help &amp; FAQs</a>
+    </nav>
+    <form class="search-bar" id="search-form" role="search">
+      <label class="sr-only" for="site-search">Search stores, products and services</label>
+      <span aria-hidden="true">⌕</span>
+      <input id="site-search" type="search" placeholder="Search stores, kotas, groceries, hardware, pharmacy...">
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR LOCAL MARKETPLACE</p>
+        <h1>Local favourites.<br><span>Delivered to you.</span></h1>
+        <p class="hero-description">Shop trusted stores, book nearby services and get what you need across your town.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#stores">Explore local stores <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="#services">Browse services</a>
+        </div>
+        <div class="trust-row"><span>Local delivery</span><span>Digital payments</span><span>Secure order handoff</span></div>
+      </div>
+      <div class="hero-photo">
+        <img src="resources/local-corridor-photo.jpg" alt="Local shops and market stalls in a South African town">
+        <span class="photo-caption">Shopping local in <strong id="hero-town">Jane Furse</strong></span>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="categories-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">EXPLORE THE MARKETPLACE</p><h2 id="categories-title">Shop by category</h2></div>
+        <a class="text-link" href="#stores">See local stores <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="category-grid">
+        <button class="category-tile" type="button" data-category="kotas">
+          <img src="resources/category-kotas.jpg" alt="" loading="lazy"><span class="category-copy"><strong>Kotas &amp; takeaways</strong><small>Hot local favourites</small></span>
+        </button>
+        <button class="category-tile" type="button" data-category="spaza">
+          <img src="resources/category-groceries.jpg" alt="" loading="lazy"><span class="category-copy"><strong>Groceries &amp; spaza</strong><small>Everyday essentials</small></span>
+        </button>
+        <button class="category-tile" type="button" data-category="hardware">
+          <img src="resources/category-hardware.jpg" alt="" loading="lazy"><span class="category-copy"><strong>Hardware</strong><small>Tools and building supplies</small></span>
+        </button>
+        <button class="category-tile" type="button" data-category="pharmacy">
+          <img src="resources/category-pharmacy.jpg" alt="" loading="lazy"><span class="category-copy"><strong>Pharmacy</strong><small>Health and family care</small></span>
+        </button>
+        <button class="category-tile" type="button" data-category="alcohol">
+          <img src="resources/categories/alcohol.jpg" alt="" loading="lazy"><span class="category-copy"><strong>Liquor &amp; beverages</strong><small>Local bottle stores</small></span>
+        </button>
+        <button class="category-tile" type="button" data-category="livestock">
+          <img src="resources/categories/livestock.jpg" alt="" loading="lazy"><span class="category-copy"><strong>Livestock</strong><small>Local poultry and more</small></span>
+        </button>
+        <button class="category-tile" type="button" data-category="braai_meat">
+          <img src="resources/categories/braai_meat.jpg" alt="" loading="lazy"><span class="category-copy"><strong>Butchery &amp; braai</strong><small>Meat, charcoal and wood</small></span>
+        </button>
+        <button class="category-tile" type="button" data-category="salons">
+          <img src="resources/categories/salons.jpg" alt="" loading="lazy"><span class="category-copy"><strong>Salons &amp; grooming</strong><small>Find a local specialist</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="category-cover" id="category-cover" hidden aria-live="polite">
+      <p class="eyebrow">SHOP THIS CATEGORY</p><h2 id="category-cover-title"></h2>
+      <button class="button button-secondary" id="clear-category" type="button">View all stores</button>
+    </section>
+
+    <section class="section-block" id="stores" aria-labelledby="stores-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">NEAR YOUR CORRIDOR</p><h2 id="stores-title">Local stores in <span id="stores-town">Jane Furse</span></h2></div>
+        <span class="demo-label">Preview listings</span>
+      </div>
+      <p class="section-intro">Example storefronts for this standalone UI preview. Live vendor availability is shown in the Get It Now app.</p>
+      <div class="store-grid" id="store-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden>No matching stores. Try another search or category.</p>
+    </section>
+
+    <section class="deal-strip" id="deals">
+      <div><p class="eyebrow">GOOD THINGS, CLOSE BY</p><h2>Discover local deals</h2><p>Browse neighbourhood favourites and support businesses in your area.</p></div>
+      <a class="button button-primary" href="#stores">Find a store <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="section-block" id="services" aria-labelledby="services-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">MORE THAN LOCAL SHOPPING</p><h2 id="services-title">Book trusted services nearby</h2></div>
+        <a class="text-link" href="#service-list">Explore services <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="section-intro">Discover local specialists and request an appointment in your neighbourhood.</p>
+      <div class="service-grid" id="service-list">
+        <a class="service-card" href="#service-contact"><img src="resources/services/barber.jpg" alt="" loading="lazy"><span>Salon &amp; barber</span><b aria-hidden="true">↗</b></a>
+        <a class="service-card" href="#service-contact"><img src="resources/services/car-wash.jpg" alt="" loading="lazy"><span>Car wash</span><b aria-hidden="true">↗</b></a>
+        <a class="service-card" href="#service-contact"><img src="resources/services/clinic.jpg" alt="" loading="lazy"><span>Health &amp; clinic</span><b aria-hidden="true">↗</b></a>
+        <a class="service-card" href="#service-contact"><img src="resources/services/laundry.jpg" alt="" loading="lazy"><span>Laundry</span><b aria-hidden="true">↗</b></a>
+        <a class="service-card" href="#service-contact"><img src="resources/services/tyre-repair.jpg" alt="" loading="lazy"><span>Tyre repair</span><b aria-hidden="true">↗</b></a>
+      </div>
+    </section>
+
+    <section class="partner-banner" id="service-contact">
+      <div><p class="eyebrow">GROW WITH YOUR COMMUNITY</p><h2>Run a local business?</h2><p>Register your store or service and reach more customers in your corridor.</p></div>
+      <a class="button button-primary" href="#footer">Register your business <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="faq-section section-block" id="help">
+      <div class="section-heading"><div><p class="eyebrow">HERE TO HELP</p><h2>Frequently asked questions</h2></div></div>
+      <div class="faq-list">
+        <details><summary>What is Get It Now?</summary><p>A local marketplace for shopping, delivery and bookable services in supported areas.</p></details>
+        <details><summary>Can I browse without an account?</summary><p>Yes. Explore public listings; sign in when a flow requires an account, such as placing or managing an order.</p></details>
+        <details><summary>Can I buy for somebody else?</summary><p>Yes. The cart preview includes recipient details for orders you are placing on behalf of someone else.</p></details>
+        <details><summary>Can I pay cash on delivery?</summary><p>No. Get It Now checkout is digital-payment only; cash on delivery is not offered.</p></details>
+        <details><summary>How do I contact support?</summary><p>Use the WhatsApp support link in the footer. This static preview does not submit orders or contact vendors.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="brand brand-light" href="#top"><span>GET IT</span><b>NOW</b></a><p>Your local marketplace for stores, services and delivery.</p></div>
+      <nav aria-label="Explore"><strong>Explore</strong><a href="#stores">Stores</a><a href="#services">Local services</a><a href="#deals">Deals</a></nav>
+      <nav aria-label="Support"><strong>Help &amp; support</strong><a href="#help">FAQs</a><a href="https://wa.me/2783758783" target="_blank" rel="noreferrer">WhatsApp support</a><a href="#top">Back to top ↑</a></nav>
+      <nav aria-label="Join Get It Now"><strong>Join Get It Now</strong><a href="#service-contact">Register a store</a><a href="#service-contact">Offer a service</a><a href="#service-contact">Deliver with us</a></nav>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Get It Now · Local marketplace and delivery</span><span>Digital payments only · Preview interface</span></div>
+    <p class="footer-wordmark" aria-hidden="true">GET IT NOW</p>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Your cart" aria-hidden="true">
+    <div class="drawer-heading"><div><p class="eyebrow">YOUR BASKET</p><h2>Your cart</h2></div><button class="icon-button" id="close-cart" type="button" aria-label="Close cart">×</button></div>
+    <div class="cart-lines" id="cart-lines"><p class="cart-empty">Your cart is empty. Add something local to get started.</p></div>
+    <label class="buy-for-someone"><input id="buy-for-someone" type="checkbox"><span>I'm buying for someone else</span></label>
+    <div class="recipient-fields" id="recipient-fields" hidden>
+      <label>Recipient name<input id="recipient-name" autocomplete="name" maxlength="120" placeholder="Full name"></label>
+      <label>Recipient phone<input id="recipient-phone" type="tel" autocomplete="tel" maxlength="25" placeholder="+27 71 234 5678"></label>
+    </div>
+    <div class="cart-summary"><span>Items subtotal <strong id="cart-subtotal">R0.00</strong></span><span>Delivery <small>Calculated at checkout</small></span><strong class="cart-total">Total before delivery <b id="cart-total">R0.00</b></strong></div>
+    <button class="button button-primary checkout-button" id="checkout-button" type="button">Continue to checkout</button>
+    <p class="demo-note" id="demo-note" role="status">Standalone preview only. Checkout is not connected to live payments.</p>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
