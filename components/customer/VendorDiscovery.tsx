@@ -247,7 +247,7 @@ export function VendorDiscovery({ town = "Jane Furse", province = "Limpopo", sea
         return <article className="vendor-store-card" key={vendor.id}>
           <Link className="vendor-card-banner" href={`/stores/${vendor.id}`} style={bannerUrl ? { backgroundImage: `linear-gradient(90deg, rgba(9,9,11,.82), rgba(9,9,11,.16)), url("${bannerUrl}")` } : undefined}>
             {logoUrl && <img className="vendor-store-logo" src={logoUrl} alt="" loading="lazy" />}
-            <div><h2>{vendor.display_name}</h2><span>{vendor.district ?? (selectedDistrict || townName)}</span></div>
+            <div><h2>{vendor.display_name}</h2><span>{vendor.district ?? (selectedDistrict || "Selected local area")}</span></div>
             <span className="vendor-distance">{(vendor.distance_m / 1000).toFixed(1)} km</span>
           </Link>
           <div className="vendor-top-products">
