@@ -139,6 +139,10 @@ export async function PATCH(request: Request): Promise<Response> {
     return Response.json({id:parsed.data.id,status:"active"}, {headers:noStore});
   }
 
+  if (parsed.data.action !== "generate_unique_batch") {
+    return Response.json({error:"invalid_coupon_control"}, {status:400,headers:noStore});
+  }
+
   const { data: campaign,error:campaignError }=await context.supabase.from("coupons")
     .select("id,status").eq("id",parsed.data.campaign_id).maybeSingle();
   if (campaignError || !campaign) return Response.json({error:"coupon_campaign_not_found"}, {status:404,headers:noStore});
