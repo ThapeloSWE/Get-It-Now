@@ -422,7 +422,6 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
           imageUrls: [2, 3, 4, 5].map((index) => String(form.get(`imageUrl${index}`) ?? "").trim()).filter(Boolean).slice(0, 4),
           category: form.get("category"),
           departmentId: String(form.get("departmentId") ?? "").trim() || null,
-          departmentId: String(form.get("departmentId") ?? "").trim() || null,
           itemType: form.get("itemType"),
           volumeL: Number(form.get("volumeL")),
           priceMinor: Math.round(Number(form.get("priceRand")) * 100),
