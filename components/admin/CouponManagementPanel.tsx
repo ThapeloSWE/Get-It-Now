@@ -97,7 +97,9 @@ export function CouponManagementPanel() {
 
   async function generateBatch() {
     const payload=await mutate("PATCH",{action:"generate_unique_batch",campaign_id:batchCampaignId,prefix:batchPrefix.trim(),quantity:Number(batchQuantity)});
-    if(payload&&Array.isArray(payload.codes)) setGeneratedCodes(payload.codes.filter((code):code is string=>typeof code==="string"));
+    if(payload&&Array.isArray(payload.codes)) {
+      setGeneratedCodes((payload.codes as unknown[]).filter((code:unknown):code is string=>typeof code==="string"));
+    }
   }
 
   const totalHeld=(data?.redemptions??[]).filter((row)=>row.state==="reserved").reduce((sum,row)=>sum+Number(row.held_discount_minor||0),0);
