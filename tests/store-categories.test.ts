@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { categoryMatchesFilter, getStoreCategory, storeCategories } from "../lib/store-categories.ts";
 
-test("the four primary shopping categories have dedicated covers", () => {
-  assert.deepEqual(storeCategories.map((category) => category.slug), ["kotas", "spaza", "hardware", "pharmacy"]);
+test("all marketplace categories have dedicated covers", () => {
+  assert.deepEqual(storeCategories.map((category) => category.slug),
+    ["kotas", "spaza", "hardware", "pharmacy", "alcohol", "livestock", "braai_meat", "clothes"]);
   for (const category of storeCategories) {
     assert.ok(category.image.startsWith("/"));
     assert.ok(category.title.length > 3);
