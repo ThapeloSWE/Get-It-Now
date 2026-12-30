@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+button.gin-action-loading,
+a.gin-action-loading,
+[role="button"].gin-action-loading {
+  cursor: wait !important;
+  opacity: .72;
+  pointer-events: none;
+}
+button.gin-action-loading::after,
+a.gin-action-loading::after,
+[role="button"].gin-action-loading::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-left: 7px;
+  display: inline-block;
+  vertical-align: -2px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: gin-spin .7s linear infinite;
+}
+@keyframes gin-spin { to { transform: rotate(360deg); } }
+
 :root {
   --ink: #ffffff;
   --muted: #a1a1aa;
@@ -611,6 +634,9 @@ html[data-theme="light"] .multi-node-route .tiered-delivery p { color:#52525b; }
 .global-page-submenu a:hover,.global-page-submenu a[aria-current="page"],.global-page-language-choice:hover { background:#fff1f2; color:#b91c1c; }
 .global-page-submenu-dot { width:5px; height:5px; flex:0 0 5px; border-radius:50%; background:#b91c1c; }
 .global-page-submenu-department { margin-left:14px; font-size:.69rem!important; }
+.category-department-chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+.category-department-chips button { min-height:38px; padding:8px 12px; border:1px solid #e4e4e7; border-radius:999px; background:#fff; color:#18181b; font-size:.78rem; font-weight:800; }
+.category-department-chips button[aria-pressed="true"] { border-color:#E50914; background:#E50914; color:#fff; }
 .global-page-language-choice { width:100%; cursor:pointer; }
 .global-page-language-choice[aria-pressed="true"] { color:#b91c1c; font-weight:800; }
 .global-page-sidebar .global-page-links > .global-page-cart-link { color:#b91c1c; }

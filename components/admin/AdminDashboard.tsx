@@ -6,6 +6,7 @@ import { BrandLogo } from "../BrandLogo";
 import { OrderChatDrawer } from "../chat/OrderChatDrawer";
 import { KycReviewPanel } from "./KycReviewPanel";
 import { CorridorReviewPanel } from "./CorridorReviewPanel";
+import { CouponManagementPanel } from "./CouponManagementPanel";
 import { useLocale } from "../LocaleProvider";
 
 type CountRow = { label: string; count: number };
@@ -55,6 +56,7 @@ const adminTabs = [
   "Drivers & SOS",
   "Payments & Escrow",
   "Chat, Disputes & POPIA",
+  "Coupons & Promotions",
   "Audit & Security",
 ] as const;
 type AdminTab = typeof adminTabs[number];
@@ -918,6 +920,7 @@ export function AdminDashboard() {
           {exportJson && <pre className="admin-export-result">{exportJson}</pre>}
         </section>
       </>}
+      {activeTab === "Coupons & Promotions" && <CouponManagementPanel />}
       {activeTab === "Audit & Security" && <>
         <section className="admin-list-card">
           <h2>Master admin access and security</h2>

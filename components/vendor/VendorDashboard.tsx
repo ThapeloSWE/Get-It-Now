@@ -28,6 +28,7 @@ export interface VendorCatalogItem {
   image_url: string | null;
   image_urls?: string[] | null;
   category: string;
+  department_id?: string | null;
   stock_qty?: number | null;
   low_stock_threshold?: number;
   is_featured?: boolean;
@@ -174,6 +175,7 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
 }) {
   const { t } = useLocale();
   const [items, setItems] = useState(initialItems);
+  const [departments,setDepartments] = useState<Array<{id:string;slug:string;name:string;parent_id:string|null}>>([]);
   const [orders, setOrders] = useState(initialOrders);
   const [staff, setStaff] = useState<StaffMember[]>([]);
   const [saving, setSaving] = useState(false);
@@ -254,6 +256,22 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
       setPayoutScheduleSaving(false);
     }
   }
+
+  useEffect(() => {
+    const controller=new AbortController();
+    void fetch("/api/taxonomy/categories",{cache:"no-store",signal:controller.signal})
+      .then(async(response)=>response.ok?response.json():[])
+      .then((payload:unknown)=>{
+        if(Array.isArray(payload)) setDepartments(payload.filter((row):row is {id:string;slug:string;name:string;parent_id:string|null} =>
+          typeof row==="object"&&row!==null&&"id" in row&&typeof row.id==="string"
+          &&"slug" in row&&typeof row.slug==="string"
+          &&"name" in row&&typeof row.name==="string"
+          &&"parent_id" in row&&(typeof row.parent_id==="string"||row.parent_id===null)
+          &&"is_department" in row&&row.is_department===true));
+      })
+      .catch(()=>setDepartments([]));
+    return()=>controller.abort();
+  },[]);
 
   useEffect(() => {
     if (canViewOrders) {
@@ -403,6 +421,8 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
           imageUrl: String(form.get("imageUrl") ?? "").trim() || null,
           imageUrls: [2, 3, 4, 5].map((index) => String(form.get(`imageUrl${index}`) ?? "").trim()).filter(Boolean).slice(0, 4),
           category: form.get("category"),
+          departmentId: String(form.get("departmentId") ?? "").trim() || null,
+          departmentId: String(form.get("departmentId") ?? "").trim() || null,
           itemType: form.get("itemType"),
           volumeL: Number(form.get("volumeL")),
           priceMinor: Math.round(Number(form.get("priceRand")) * 100),
@@ -483,6 +503,7 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
       name: String(updates.name),
       image_url: updates.imageUrl,
       image_urls: updates.imageUrls,
+      department_id: updates.departmentId,
       category: String(updates.category),
       price_minor: updates.priceMinor,
       stock_qty: updates.stockQty,
@@ -1058,6 +1079,10 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
           <form className="vendor-catalog-edit" onSubmit={(event) => void editItem(event, item)}>
             <label>Name <input name="name" defaultValue={item.name} maxLength={200} required /></label>
             <label>Category <input name="category" defaultValue={item.category} maxLength={80} required /></label>
+            <label>Department <select name="departmentId" defaultValue={item.department_id ?? ""}>
+              <option value="">No department</option>
+              {departments.map((department)=><option key={department.id} value={department.id}>{department.name}</option>)}
+            </select></label>
             <label>Livestock class <select name="livestockClass" defaultValue={item.livestock_class ?? ""}>
               <option value="">Not livestock</option><option value="poultry">Chickens / poultry</option>
               <option value="smallstock">Goats / sheep / pigs</option><option value="cattle">Cattle (truck only)</option>
@@ -1105,6 +1130,10 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
         <label>Category <select name="category" defaultValue="kotas" required>
           {MARKETPLACE_CATEGORIES.map((category) => <option key={category} value={category}>{category.replaceAll("_", " ")}</option>)}
           <option value="General">General</option>
+        </select></label>
+        <label>Department <select name="departmentId" defaultValue="">
+          <option value="">No department</option>
+          {departments.map((department)=><option key={department.id} value={department.id}>{department.name}</option>)}
         </select></label>
         <label>Livestock class <select name="livestockClass" defaultValue="">
           <option value="">Not livestock</option><option value="poultry">Chickens / poultry</option>

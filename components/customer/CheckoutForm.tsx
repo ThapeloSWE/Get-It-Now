@@ -124,6 +124,10 @@ export function CheckoutForm() {
   const [courierOption, setCourierOption] = useState<"standard_batch" | "priority_express">("standard_batch");
   const [walletBalanceMinor, setWalletBalanceMinor] = useState(0);
   const [useWallet, setUseWallet] = useState(false);
+  const [couponCode, setCouponCode] = useState("");
+  const [couponLoading, setCouponLoading] = useState(false);
+  const [couponMessage, setCouponMessage] = useState("");
+  const [couponDiscountMinor, setCouponDiscountMinor] = useState(0);
   const [handoverPreference, setHandoverPreference] = useState<"direct" | "gate" | "security">("direct");
   const [cutleryOptIn, setCutleryOptIn] = useState(false);
   const [itemNotes, setItemNotes] = useState<Record<string, string>>({});
@@ -278,6 +282,51 @@ export function CheckoutForm() {
     }
   }
 
+  async function previewCoupon() {
+    setCouponMessage("");
+    setCouponDiscountMinor(0);
+    if (!couponCode.trim()) {
+      setCouponMessage("Enter a coupon or voucher code.");
+      return;
+    }
+    if (!result) {
+      setCouponMessage("Get a delivery quote before applying a coupon.");
+      return;
+    }
+    setCouponLoading(true);
+    try {
+      const response = await fetch("/api/coupons/preview", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          code: couponCode.trim(),
+          itemsSubtotalMinor: result.quote.items_total_minor,
+          deliveryMinor: result.quote.delivery_fee_minor,
+          rail,
+          vehicleClass,
+        }),
+      });
+      const payload: unknown = await response.json();
+      if (!response.ok) {
+        const code = payload && typeof payload === "object" && "error" in payload && typeof payload.error === "string"
+          ? payload.error : "coupon_preview_failed";
+        setCouponMessage(code);
+        return;
+      }
+      if (!payload || typeof payload !== "object" || !("discount_minor" in payload)
+        || !Number.isSafeInteger(payload.discount_minor) || payload.discount_minor < 0) {
+        setCouponMessage("The coupon returned an invalid discount.");
+        return;
+      }
+      setCouponDiscountMinor(payload.discount_minor);
+      setCouponMessage(`Coupon applied: -${money(payload.discount_minor)}`);
+    } catch {
+      setCouponMessage("The coupon could not be verified.");
+    } finally {
+      setCouponLoading(false);
+    }
+  }
+
   async function submitCheckout() {
     setError("");
     if (!online) { setError("You are offline. Reconnect before checkout."); return; }
@@ -330,7 +379,8 @@ export function CheckoutForm() {
           collection_count: reverseTrip ? Number(collectionCount) : 0,
           collection_notes: reverseTrip ? collectionNotes.trim() : "",
           age_verified: containsAlcohol && ageVerified,
-          wallet_applied_minor: useWallet ? Math.min(walletBalanceMinor, result.quote.total_minor) : 0,
+          wallet_applied_minor: useWallet ? Math.min(walletBalanceMinor, Math.max(0, result.quote.total_minor - couponDiscountMinor)) : 0,
+          coupon_code: couponCode.trim() || undefined,
           preferences: {
             fulfillment_mode: "delivery",
             handover_preference: handoverPreference,
@@ -719,11 +769,25 @@ export function CheckoutForm() {
           <option value="payshap">PayShap via Ozow</option>
           <option value="capitec_pay">Capitec Pay via Ozow</option>
           <option value="wallet" disabled={walletBalanceMinor <= 0}>Get It Now Wallet</option>
-          {bnplEnabled && result.quote.total_minor >= BNPL_MINIMUM_MINOR && <option value="bnpl">Buy Now, Pay Later</option>}
+          {bnplEnabled && Math.max(0, result.quote.total_minor - couponDiscountMinor) >= BNPL_MINIMUM_MINOR && <option value="bnpl">Buy Now, Pay Later</option>}
         </select>
-        {(!bnplEnabled || result.quote.total_minor < BNPL_MINIMUM_MINOR) && (
+        {(!bnplEnabled || Math.max(0, result.quote.total_minor - couponDiscountMinor) < BNPL_MINIMUM_MINOR) && (
           <p>Buy Now, Pay Later is available on checkout totals of {money(BNPL_MINIMUM_MINOR)} or more</p>
         )}
+        <section aria-label="Coupon or voucher" style={{ display:"grid", gap:8, margin:"12px 0" }}>
+          <label htmlFor="checkout-coupon">Coupon or voucher code</label>
+          <div style={{ display:"grid", gridTemplateColumns:"minmax(0,1fr) auto", gap:8 }}>
+            <input id="checkout-coupon" value={couponCode} maxLength={80}
+              onChange={(event) => { setCouponCode(event.target.value.toUpperCase()); setCouponMessage(""); setCouponDiscountMinor(0); }}
+              placeholder="Enter code" style={{ minHeight:44, padding:"10px 12px", border:"1px solid #D4D4D8", borderRadius:8 }} />
+            <button type="button" disabled={couponLoading} onClick={() => void previewCoupon()}
+              style={{ minHeight:44, border:0,borderRadius:8,background:"#18181B",color:"#FFFFFF",fontWeight:800,padding:"10px 12px" }}>
+              {couponLoading ? "Checking…" : "Apply"}
+            </button>
+          </div>
+          {couponMessage && <p role="status" style={{ margin:0 }}>{couponMessage}</p>}
+          {couponDiscountMinor>0 && <strong>Discount: -{money(couponDiscountMinor)}</strong>}
+        </section>
         <p>Get It Now Wallet: <strong>{money(walletBalanceMinor)}</strong></p>
         <label style={{ display: "flex", gap: 10, alignItems: "center", margin: "12px 0" }}>
           <input
@@ -733,16 +797,16 @@ export function CheckoutForm() {
             disabled={walletBalanceMinor <= 0}
           />
           Apply wallet balance{walletBalanceMinor > 0
-            ? ` (up to ${money(Math.min(walletBalanceMinor, result.quote.total_minor))})`
+            ? ` (up to ${money(Math.min(walletBalanceMinor, Math.max(0, result.quote.total_minor - couponDiscountMinor)))})`
             : ""}
         </label>
         <button
           type="button"
-          disabled={!online || submitting || (rail === "bnpl" && result.quote.total_minor < 10000)}
+          disabled={!online || submitting || (rail === "bnpl" && Math.max(0, result.quote.total_minor - couponDiscountMinor) < 10000)}
           onClick={() => void submitCheckout()}
           style={{ width: "100%", minHeight: 48, border: 0, borderRadius: 8, background: "#B91C1C", color: "#FFFFFF", fontWeight: 800 }}
         >
-          {submitting ? "Creating secure payment…" : `${t("checkout.confirmPay")} ${money(result.quote.total_minor - (useWallet ? Math.min(walletBalanceMinor, result.quote.total_minor) : 0))}`}
+          {submitting ? "Creating secure payment…" : `${t("checkout.confirmPay")} ${money(Math.max(0, result.quote.total_minor - couponDiscountMinor) - (useWallet ? Math.min(walletBalanceMinor, Math.max(0, result.quote.total_minor - couponDiscountMinor)) : 0))}`}
         </button>
       </section>}
     </div>

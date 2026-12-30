@@ -75,6 +75,7 @@ const checkoutBodyObjectSchema = z.object({
       dropoff_landmark: "",
       is_gift_order: false,
     }),
+    coupon_code: z.string().trim().min(1).max(80).optional(),
     client_request_id: z.string().min(8).max(100).regex(/^[A-Za-z0-9._:-]+$/),
   }).strict();
 
@@ -192,6 +193,16 @@ export interface CheckoutDeps {
     rail: CheckoutBody["rail"],
   ) => Promise<RpcResult<{ gateway_fee_minor: number; total_minor: number }>>;
   getCheckoutRules?: () => Promise<RpcResult<{ card_min_basket_minor: number }>>;
+  reserveCoupon?: (
+    customerId: string,
+    orderId: string,
+    couponCode: string,
+    idempotencyKey: string,
+    itemsSubtotalMinor: number,
+    deliveryMinor: number,
+    rail: CheckoutBody["rail"],
+    vehicleClass: CheckoutBody["vehicle_class"],
+  ) => Promise<RpcResult<Record<string, unknown>>>;
   confirmWalletPayment?: (reference: string) => Promise<RpcResult<Record<string, unknown>>>;
   getOrderTotal?: (orderId: string, userId: string) => Promise<RpcResult<{ totalMinor: number }>>;
   getPaymentSession?: (userId: string, reference: string) => Promise<RpcResult<{
@@ -241,6 +252,18 @@ const DB_ERRORS: Record<string, ErrorMapping> = {
   checkout_fee_conflict: { status: 409, code: "checkout_replay_conflict" },
   checkout_item_not_found: { status: 409, code: "checkout_item_not_found" },
   order_not_payable: { status: 409, code: "order_not_payable" },
+  coupon_not_found_or_inactive: { status: 404, code: "coupon_not_found_or_inactive" },
+  coupon_expired: { status: 409, code: "coupon_expired" },
+  coupon_not_started: { status: 409, code: "coupon_not_started" },
+  coupon_minimum_not_met: { status: 400, code: "coupon_minimum_not_met" },
+  coupon_budget_exceeded: { status: 409, code: "coupon_budget_exceeded" },
+  coupon_lifetime_limit: { status: 409, code: "coupon_lifetime_limit" },
+  coupon_daily_limit: { status: 409, code: "coupon_daily_limit" },
+  coupon_rolling_limit: { status: 409, code: "coupon_rolling_limit" },
+  coupon_weekly_limit: { status: 409, code: "coupon_weekly_limit" },
+  coupon_monthly_limit: { status: 409, code: "coupon_monthly_limit" },
+  coupon_cooldown_active: { status: 409, code: "coupon_cooldown_active" },
+  global_promo_freeze: { status: 503, code: "coupon_promotions_frozen" },
 };
 
 function mapDbError(message: string): ErrorMapping {
@@ -501,6 +524,38 @@ export async function handleCheckout(req: Request, deps: CheckoutDeps): Promise<
     }
 
     const result = created.data;
+    let couponDiscountMinor = 0;
+    let couponReservationId: string | null = null;
+    if (body.coupon_code) {
+      if (!deps.reserveCoupon) return fail(503, "service_unavailable");
+      const deliveryMinor = Number(quote.data.delivery_fee_minor ?? 0);
+      if (!Number.isSafeInteger(deliveryMinor) || deliveryMinor < 0) {
+        return fail(503, "service_unavailable");
+      }
+      const reserved = await deps.reserveCoupon(
+        user.id,
+        String(result.order_id),
+        body.coupon_code,
+        body.client_request_id,
+        itemsSubtotalMinor,
+        deliveryMinor,
+        body.rail,
+        body.vehicle_class,
+      );
+      if (reserved.error) {
+        const mapped = mapDbError(reserved.error.message);
+        userLog[mapped.status >= 500 ? "error" : "warn"]("checkout.coupon_rejected", {
+          order_id: result.order_id,
+          code: mapped.code,
+        });
+        return fail(mapped.status, mapped.code);
+      }
+      couponDiscountMinor = Number(reserved.data.discount_minor ?? reserved.data.held_discount_minor ?? 0);
+      couponReservationId = typeof reserved.data.reservation_id === "string" ? reserved.data.reservation_id : null;
+      if (!Number.isSafeInteger(couponDiscountMinor) || couponDiscountMinor < 0) {
+        return fail(503, "service_unavailable");
+      }
+    }
     const replayed = result.replayed === true;
     if (typeof result.order_id !== "string" || !deps.applyGatewayFee) {
       userLog.error("checkout.gateway_fee_rules_unavailable", { order_id: result.order_id });
@@ -579,6 +634,9 @@ export async function handleCheckout(req: Request, deps: CheckoutDeps): Promise<
           payment_url: null,
           replayed: true,
           gateway_processing_fee_minor: gatewayFeeMinor,
+          coupon_code: body.coupon_code ?? null,
+          coupon_discount_minor: couponDiscountMinor,
+          coupon_reservation_id: couponReservationId,
           quote: typeof result.quote === "object" && result.quote !== null
             ? quoteWithGatewayFee(result.quote as Record<string, unknown>, gatewayFeeMinor) : null,
         });

@@ -293,7 +293,7 @@ export function GlobalPageNavigation() {
         className={`global-page-sidebar${menuOpen ? " is-open" : ""}`} data-theme={dark ? "dark" : "light"}
         aria-label="Site navigation" aria-hidden={!menuOpen} inert={!menuOpen} ref={sidebarRef}>
         <div className="global-page-sidebar-heading">
-          <div className="global-page-brand"><BrandLogo theme={dark ? "dark" : "light"} /><small>Jane Furse, Limpopo</small></div>
+          <div className="global-page-brand"><BrandLogo theme={dark ? "dark" : "light"} /><small>{town}, {towns.find((item)=>item.name===town)?.province ?? "South Africa"}</small></div>
           <button type="button" aria-label="Close navigation" onClick={() => setMenuOpen(false)}>
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d="m6 6 12 12M18 6 6 18" />
@@ -379,7 +379,7 @@ export function GlobalPageNavigation() {
           <Link className="global-page-help-link" href="/help#contact" onClick={() => setMenuOpen(false)}>Contact Support</Link>
         </nav>
         <div className="global-page-sidebar-promo">
-          <strong>Fast local delivery</strong><span>Across Jane Furse and nearby areas.</span>
+          <strong>Fast local delivery</strong><span>Across {town} and nearby areas.</span>
         </div>
         <a className="global-page-support" href={OFFICIAL_WHATSAPP_LINK} target="_blank" rel="noreferrer">
           <strong>Need help?</strong><span>WhatsApp support · {OFFICIAL_WHATSAPP_NUMBER}</span>

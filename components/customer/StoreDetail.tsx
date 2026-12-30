@@ -195,7 +195,7 @@ export function StoreDetail({ store }: { store: StoreInfo }) {
           <p className="admin-eyebrow">LOCAL STORE</p>
           <h1>{store.display_name}</h1>
           <div className="store-hero-badges">
-            <span>{store.district ?? "Jane Furse · Sekhukhune"}</span>
+            <span>{store.district ?? "Selected local area"}</span>
             <span>{store.operational_status === "open" ? "Open for orders" : `Currently ${store.operational_status}`}</span>
             <span>{averagePrep ? `Typical prep ~${averagePrep} min` : "Prep time varies"}</span>
           </div>

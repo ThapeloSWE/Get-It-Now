@@ -4,6 +4,7 @@ import { NotificationToastProvider } from "../components/NotificationToastProvid
 import { LocaleProvider } from "../components/LocaleProvider";
 import { GlobalPageNavigation } from "../components/GlobalPageNavigation";
 import { MarketplaceFooter } from "../components/customer/MarketplaceFooter";
+import { ActionLoadingObserver } from "../components/ActionLoadingObserver";
 import { cookies } from "next/headers";
 import { isLocale, localeHtmlLanguage } from "../lib/i18n";
 import "./globals.css";
@@ -34,7 +35,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.dataset.theme=localStorage.getItem("get-it-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}` }} />
       </head>
-      <body><LocaleProvider initialLocale={locale}><span id="top" className="sr-only" /><PwaRegistration /><NotificationToastProvider /><GlobalPageNavigation />{children}<MarketplaceFooter /></LocaleProvider></body>
+      <body><LocaleProvider initialLocale={locale}><ActionLoadingObserver /><span id="top" className="sr-only" /><PwaRegistration /><NotificationToastProvider /><GlobalPageNavigation />{children}<MarketplaceFooter /></LocaleProvider></body>
     </html>
   );
 }

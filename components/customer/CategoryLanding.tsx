@@ -21,6 +21,7 @@ interface CategoryProduct {
   requires_buyer_collection?: boolean;
   collection_type?: "empties" | "crates" | "gas_cylinder" | "none";
   preparation_state?: "raw_butchery" | "hot_shisanyama" | null;
+  department_id?: string | null;
 }
 
 interface CategoryVendor {
@@ -36,6 +37,8 @@ interface CategoryVendor {
   catalog_items: CategoryProduct[];
   top_products: CategoryProduct[];
 }
+
+interface DepartmentOption { id:string; slug:string; name:string; parent_id:string|null; is_department:boolean }
 
 const janeFurseAreas = [
   "Jane Furse Plaza",
@@ -57,10 +60,47 @@ export function CategoryLanding({ category }: { category: StoreCategory }) {
   const [maxPrice, setMaxPrice] = useState("");
   const [deliveryOption, setDeliveryOption] = useState("");
   const [sort, setSort] = useState("popular");
+  const [departmentFilter,setDepartmentFilter] = useState("");
+  const [departments,setDepartments] = useState<DepartmentOption[]>([]);
+
+  useEffect(() => {
+    const params=new URLSearchParams(window.location.search);
+    setDepartmentFilter(params.get("department")?.trim().toLowerCase()??"");
+    const controller=new AbortController();
+    void fetch("/api/taxonomy/categories",{cache:"no-store",signal:controller.signal})
+      .then(async (response)=>response.ok?response.json():[])
+      .then((payload:unknown)=>{
+        if (!Array.isArray(payload)) return;
+          setDepartments(payload.filter((item):item is DepartmentOption =>
+          typeof item==="object"&&item!==null&&"id" in item&&typeof item.id==="string"
+          &&"slug" in item&&typeof item.slug==="string"
+          &&"name" in item&&typeof item.name==="string"
+          &&"parent_id" in item&&(typeof item.parent_id==="string"||item.parent_id===null)
+            &&"is_department" in item&&typeof item.is_department==="boolean"));
+      })
+      .catch(()=>setDepartments([]));
+    return()=>controller.abort();
+  },[]);
 
   useEffect(() => {
     const controller = new AbortController();
-    void fetch("/api/vendors?lat=-24.7603&lng=29.8697", { signal: controller.signal })
+    const knownLocations: Record<string,{lat:number;lng:number}>={
+      "Jane Furse":{lat:-24.7603,lng:29.8697},
+      "Waterval":{lat:-23,lng:29.9},
+      "Makhado":{lat:-23.0439,lng:29.904},
+      "Polokwane":{lat:-23.9045,lng:29.4689},
+      "Groblersdal":{lat:-25.168,lng:29.394},
+      "Steelpoort":{lat:-24.733,lng:30.15},
+      "Lebowakgomo":{lat:-23.833,lng:29.733},
+      "Burgersfort":{lat:-24.668,lng:30.328},
+      "Pretoria":{lat:-25.7479,lng:28.2293},
+      "Johannesburg":{lat:-26.2041,lng:28.0473},
+      "Potchefstroom":{lat:-26.7145,lng:27.097},
+    };
+    let savedTown="";
+    try{savedTown=window.localStorage.getItem("get-it-town")||"";}catch{}
+    const location=knownLocations[savedTown]??knownLocations["Jane Furse"];
+    void fetch(`/api/vendors?lat=${location.lat}&lng=${location.lng}`, { signal: controller.signal })
       .then(async (response) => {
         const payload: unknown = await response.json();
         if (!response.ok || !isCategoryVendorPayload(payload)) {
@@ -88,6 +128,7 @@ export function CategoryLanding({ category }: { category: StoreCategory }) {
     const listing = categoryVendors.flatMap((vendor) => vendor.catalog_items
       .filter((product) => product.is_available && product.item_type === "product"
         && categoryMatchesFilter(product.category, category.slug)
+        && (!departmentFilter || departmentChoices.find((department)=>department.slug===departmentFilter)?.id===product.department_id)
         && product.price_minor <= maxMinor
         && (!deliveryOption || String(Boolean(product.requires_buyer_collection)) === deliveryOption)
         && (!storeId || vendor.id === storeId)
@@ -106,7 +147,7 @@ export function CategoryLanding({ category }: { category: StoreCategory }) {
         ?? 0;
       return rightSales - leftSales || left.vendor.distance_m - right.vendor.distance_m;
     });
-  }, [area, category.slug, categoryVendors, deliveryOption, maxPrice, search, sort, storeId]);
+  }, [area, category.slug, categoryVendors, deliveryOption, departmentFilter, departments, maxPrice, search, sort, storeId]);
 
   const featuredProducts = useMemo(() => categoryVendors.flatMap((vendor) =>
     vendor.top_products
@@ -134,6 +175,8 @@ export function CategoryLanding({ category }: { category: StoreCategory }) {
   }
 
   const areaChoices = [...new Set([...janeFurseAreas, ...categoryVendors.map((vendor) => vendor.district).filter((value): value is string => Boolean(value))])];
+  const parentCategory = departments.find((item) => item.is_department===false && item.slug===category.slug);
+  const departmentChoices = departments.filter((item) => item.is_department && item.parent_id===parentCategory?.id);
 
   return <main className="category-marketplace">
     <div className="category-breadcrumbs" aria-label="Breadcrumb">
@@ -144,7 +187,7 @@ export function CategoryLanding({ category }: { category: StoreCategory }) {
       backgroundImage: `linear-gradient(90deg,rgba(9,9,11,.88),rgba(9,9,11,.22)),url("${category.image}")`,
     }}>
       <div>
-        <p className="admin-eyebrow">JANE FURSE LOCAL MARKETPLACE</p>
+        <p className="admin-eyebrow">LOCAL MARKETPLACE</p>
         <h1>{category.title.toLocaleUpperCase()}</h1>
         <p>{category.description}</p>
         <Link className="storefront-primary" href="#category-products">Browse {category.title} <span aria-hidden="true">→</span></Link>
@@ -163,7 +206,7 @@ export function CategoryLanding({ category }: { category: StoreCategory }) {
           <span className="category-store-cover" style={{
             backgroundImage: `linear-gradient(0deg,rgba(9,9,11,.82),rgba(9,9,11,.04)),url("${vendor.banner_url || category.image}")`,
           }}><strong>{vendor.display_name}</strong></span>
-          <span className="category-store-meta">{vendor.district ?? "Jane Furse"} · {(vendor.distance_m / 1000).toFixed(1)} km</span>
+          <span className="category-store-meta">{vendor.district ?? "Your selected area"} · {(vendor.distance_m / 1000).toFixed(1)} km</span>
           <span className="category-store-meta">{vendor.operational_status === "open" ? "Open for orders" : "Currently unavailable"} · View store →</span>
         </Link>)}
       </div>
@@ -186,6 +229,14 @@ export function CategoryLanding({ category }: { category: StoreCategory }) {
     <section className="category-section" id="category-products" aria-labelledby="category-products-title">
       <div className="category-section-heading"><div><p className="admin-eyebrow">SHOP LOCAL</p><h2 id="category-products-title">Popular products</h2></div>
         <span>{products.length} available</span></div>
+      {departmentChoices.length>0&&<div className="category-department-chips" role="group" aria-label="Department filters">
+        <button type="button" aria-pressed={!departmentFilter} onClick={()=>{setDepartmentFilter("");history.replaceState(null,"",`/categories/${category.slug}`)}}>All departments</button>
+        {departmentChoices.map((department)=><button type="button" key={department.id}
+          aria-pressed={departmentFilter===department.slug}
+          onClick={()=>{setDepartmentFilter(department.slug);const url=new URL(window.location.href);url.searchParams.set("department",department.slug);history.replaceState(null,"",url.pathname+url.search);}}>
+          {department.name}
+        </button>)}
+      </div>}
       <div className="category-filter-bar">
         <label className="category-search"><span>Search this category</span><input type="search" value={search}
           onChange={(event) => setSearch(event.target.value)} placeholder={`Search ${category.title.toLocaleLowerCase()}…`} /></label>

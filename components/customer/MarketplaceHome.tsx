@@ -90,6 +90,8 @@ export function MarketplaceHome() {
     { id: "laundry", image: "/services/laundry.jpg" },
     { id: "tyre", image: "/services/tyre-repair.jpg" },
     { id: "catering", image: "/services/catering.jpg" },
+    { id: "graphic", image: "/services/graphic-design.jpg" },
+    { id: "lawyer", image: "/services/legal-services.jpg" },
   ] as const;
 
   return <CartProvider><div className="storefront" data-theme={dark ? "dark" : "light"}><main className="shell">

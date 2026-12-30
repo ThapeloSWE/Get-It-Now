@@ -123,6 +123,20 @@ export function getCheckoutDeps(): CheckoutDeps {
       }
       return { data: { card_min_basket_minor: cardMinimum }, error: null };
     },
+    reserveCoupon: async (customerId, orderId, couponCode, idempotencyKey, itemsSubtotalMinor, deliveryMinor, rail, vehicleClass) => {
+      const { data, error } = await admin.rpc("reserve_coupon", {
+        p_customer_id: customerId,
+        p_order_id: orderId,
+        p_coupon_code: couponCode,
+        p_idempotency_key: idempotencyKey,
+        p_items_subtotal_minor: itemsSubtotalMinor,
+        p_delivery_minor: deliveryMinor,
+        p_rail: rail,
+        p_vehicle_class: vehicleClass,
+      });
+      if (error) return { data: null, error: { message: error.message } };
+      return { data: (data ?? {}) as Record<string, unknown>, error: null };
+    },
     confirmWalletPayment: async (reference) => {
       const { data, error } = await admin.rpc("confirm_payment_escrow", {
         p_reference: reference,

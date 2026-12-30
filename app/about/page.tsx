@@ -23,6 +23,15 @@ export default function AboutPage() {
           their applications and required reviews before being activated.
         </p>
       </section>
+      <section className="about-page-card">
+        <h2>Corporate ownership and operations</h2>
+        <p>
+          Get It Now is operated by Get It Now Online Logistics (Pty) Ltd and is
+          directly owned by Stevens Daystar Industries (Pty) Ltd. Intellectual
+          property developed specifically for this platform is subject to valid
+          ownership, licence and contractor assignment arrangements.
+        </p>
+      </section>
       <div className="about-page-actions">
         <Link href="/stores">Browse local stores</Link>
         <Link href="/vendor">Register a store</Link>
