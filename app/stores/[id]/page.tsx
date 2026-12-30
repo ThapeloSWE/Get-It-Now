@@ -11,7 +11,7 @@ export default async function StorePage({ params }: { params: Promise<{ id: stri
   try {
     const supabase = await createSupabaseServerClient();
     const { data: store, error } = await supabase.from("vendors")
-      .select("id,display_name,district,banner_url,logo_url,vendor_type,operational_status,service_delivery_mode,payout_schedule,catalog_items(id,name,description,item_type,price_minor,is_available,image_url,category,prep_time_minutes,requires_custom_quote,requires_buyer_collection,collection_type,preparation_state,livestock_class,item_weight_kg,is_fuel_bundle)")
+      .select("id,display_name,district,banner_url,logo_url,vendor_type,operational_status,service_delivery_mode,payout_schedule,catalog_items(id,name,description,item_type,price_minor,is_available,image_url,image_urls,category,prep_time_minutes,requires_custom_quote,requires_buyer_collection,collection_type,preparation_state,livestock_class,item_weight_kg,is_fuel_bundle)")
       .eq("id", id)
       .eq("status", "active")
       .maybeSingle();

@@ -26,6 +26,7 @@ export interface VendorCatalogItem {
   prep_time_minutes: number;
   is_available: boolean;
   image_url: string | null;
+  image_urls?: string[] | null;
   category: string;
   stock_qty?: number | null;
   low_stock_threshold?: number;
@@ -400,6 +401,7 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
           name: form.get("name"),
           description: String(form.get("description") ?? "").trim() || null,
           imageUrl: String(form.get("imageUrl") ?? "").trim() || null,
+          imageUrls: [2, 3, 4, 5].map((index) => String(form.get(`imageUrl${index}`) ?? "").trim()).filter(Boolean).slice(0, 4),
           category: form.get("category"),
           itemType: form.get("itemType"),
           volumeL: Number(form.get("volumeL")),
@@ -448,6 +450,7 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
       id: item.id,
       name: form.get("name"),
       imageUrl: String(form.get("imageUrl") ?? "").trim() || null,
+      imageUrls: [2, 3, 4, 5].map((index) => String(form.get(`imageUrl${index}`) ?? "").trim()).filter(Boolean).slice(0, 4),
       category: form.get("category"),
       priceMinor: Math.round(Number(form.get("priceRand")) * 100),
       stockQty: String(form.get("stockQty") ?? "").trim() === "" ? null : Number(form.get("stockQty")),
@@ -479,6 +482,7 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
       ...entry,
       name: String(updates.name),
       image_url: updates.imageUrl,
+      image_urls: updates.imageUrls,
       category: String(updates.category),
       price_minor: updates.priceMinor,
       stock_qty: updates.stockQty,
@@ -1070,6 +1074,7 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
               <option value="crates">Crates / cases</option><option value="gas_cylinder">Gas cylinder</option>
             </select></label>
             <label>Image URL <input name="imageUrl" type="url" defaultValue={item.image_url ?? ""} maxLength={2048} /></label>
+            {[2, 3, 4, 5].map((index) => <label key={index}>Additional image {index - 1} <input name={`imageUrl${index}`} type="url" defaultValue={item.image_urls?.[index - 2] ?? ""} maxLength={2048} /></label>)}
             <label>Price (rand) <input name="priceRand" type="number" min="0" step="0.01" defaultValue={(item.price_minor / 100).toFixed(2)} required /></label>
             <label>Required vehicle tier <select name="requiredVehicleTier" defaultValue={item.required_vehicle_tier ?? "any"}>
               <option value="any">Any</option><option value="car">Car or larger</option>
@@ -1096,6 +1101,7 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
         <label>Name <input name="name" maxLength={200} required /></label>
         <label>Description <textarea name="description" maxLength={2000} /></label>
         <label>Image URL <input name="imageUrl" type="url" maxLength={2048} placeholder="https://…" /></label>
+        {[2, 3, 4, 5].map((index) => <label key={index}>Additional image {index - 1} <input name={`imageUrl${index}`} type="url" maxLength={2048} placeholder="https://…" /></label>)}
         <label>Category <select name="category" defaultValue="kotas" required>
           {MARKETPLACE_CATEGORIES.map((category) => <option key={category} value={category}>{category.replaceAll("_", " ")}</option>)}
           <option value="General">General</option>

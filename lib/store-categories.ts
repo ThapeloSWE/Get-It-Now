@@ -33,6 +33,38 @@ export const storeCategories = [
     image: "/category-pharmacy.jpg",
     aliases: ["pharmacy", "chemist", "healthcare"],
   },
+  {
+    slug: "alcohol",
+    key: "category.alcohol",
+    title: "Alcohol",
+    description: "Licensed drinks and beverage packs.",
+    image: "/categories/alcohol.jpg",
+    aliases: ["alcohol", "beer", "wine", "spirits", "liquor"],
+  },
+  {
+    slug: "livestock",
+    key: "category.livestock",
+    title: "Livestock",
+    description: "Verified local poultry and livestock.",
+    image: "/categories/livestock.jpg",
+    aliases: ["livestock", "poultry", "goat", "sheep", "cattle"],
+  },
+  {
+    slug: "braai_meat",
+    key: "category.braaiMeat",
+    title: "Braai Meat",
+    description: "Butchery cuts, platters and braai essentials.",
+    image: "/categories/braai_meat.jpg",
+    aliases: ["braai", "butchery", "meat", "shisanyama"],
+  },
+  {
+    slug: "clothes",
+    key: "category.clothes",
+    title: "Clothes",
+    description: "Men's, women's, kids', footwear and workwear.",
+    image: "/categories/clothes.jpg",
+    aliases: ["clothes", "clothing", "fashion", "footwear", "school uniform"],
+  },
 ] as const satisfies readonly {
   slug: string;
   key: TranslationKey;

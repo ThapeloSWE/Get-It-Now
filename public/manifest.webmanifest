@@ -3,6 +3,7 @@
   "short_name": "Get It Now",
   "description": "Discover local vendors and get what you need delivered.",
   "start_url": "/",
+  "id": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#09090B",

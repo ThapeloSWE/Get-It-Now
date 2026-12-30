@@ -31,6 +31,7 @@ export function MarketplaceHome() {
     { name:"Burgersfort", province:"Limpopo", latitude:-24.6680, longitude:30.3280 },
     { name:"Polokwane", province:"Limpopo", latitude:-23.9045, longitude:29.4689 },
     { name:"Makhado", province:"Limpopo", latitude:-23.0439, longitude:29.9040 },
+    { name:"Waterval", province:"Limpopo", latitude:-23.0000, longitude:29.9000 },
     { name:"Pretoria", province:"Gauteng", latitude:-25.7479, longitude:28.2293 },
     { name:"Johannesburg", province:"Gauteng", latitude:-26.2041, longitude:28.0473 },
     { name:"Potchefstroom", province:"North West", latitude:-26.7145, longitude:27.0970 },
@@ -80,6 +81,7 @@ export function MarketplaceHome() {
     { title: t("category.alcohol"), icon: "A", image: "/categories/alcohol.jpg", href: "/stores?category=alcohol", copy: t("home.categoryAlcohol") },
     { title: t("category.livestock"), icon: "L", image: "/categories/livestock.jpg", href: "/stores?category=livestock", copy: t("home.categoryLivestock") },
     { title: t("category.braaiMeat"), icon: "B", image: "/categories/braai_meat.jpg", href: "/stores?category=braai_meat", copy: t("home.categoryBraai") },
+    { title: t("category.clothes"), icon: "C", image: "/categories/clothes.jpg", href: "/stores?category=clothes", copy: "Clothing, footwear and everyday fashion." },
   ];
   const serviceHighlights = [
     { id: "salon", image: "/services/barber.jpg" },
@@ -87,6 +89,7 @@ export function MarketplaceHome() {
     { id: "health", image: "/services/clinic.jpg" },
     { id: "laundry", image: "/services/laundry.jpg" },
     { id: "tyre", image: "/services/tyre-repair.jpg" },
+    { id: "catering", image: "/services/catering.jpg" },
   ] as const;
 
   return <CartProvider><div className="storefront" data-theme={dark ? "dark" : "light"}><main className="shell">

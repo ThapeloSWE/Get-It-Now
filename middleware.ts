@@ -4,6 +4,14 @@ import { getSupabaseConfig } from "./lib/supabase/config";
 import { createSupabaseFetch } from "./lib/supabase/fetch";
 
 export async function middleware(request: NextRequest) {
+  const hostname = request.nextUrl.hostname.toLowerCase().replace(/^www\./, "");
+  if (request.nextUrl.hostname.toLowerCase() === "www.getitnow.org.za") {
+    const url = request.nextUrl.clone();
+    url.hostname = "getitnow.org.za";
+    url.port = "";
+    url.protocol = "https:";
+    return NextResponse.redirect(url, 308);
+  }
   const response = NextResponse.next({ request });
   const config = getSupabaseConfig();
   if (!config) return response;

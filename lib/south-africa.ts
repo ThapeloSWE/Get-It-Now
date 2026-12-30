@@ -94,6 +94,63 @@ export const SOUTH_AFRICAN_DISTRICTS: Readonly<Record<SouthAfricanProvince, read
   ],
 };
 
+export const SOUTH_AFRICAN_LOCAL_MUNICIPALITIES: Readonly<Record<SouthAfricanProvince, readonly string[]>> = {
+  "Eastern Cape": [
+    "Buffalo City Metropolitan Municipality","Nelson Mandela Bay Metropolitan Municipality",
+    "Amahlathi","Blue Crane Route","Dr AB Xuma","Dr Beyers Naude","Elundini","Emalahleni",
+    "Engcobo","Enoch Mgijima","Great Kei","Inxuba Yethemba","Ingquza Hill","Intsika Yethu",
+    "Kouga","Koukamma","King Sabata Dalindyebo","Makana","Matatiele","Mhlontlo","Mnquma",
+    "Ndlambe","Ngqushwa","Ntabankulu","Nyandeni","Port St Johns","Raymond Mhlaba",
+    "Sakhisizwe","Senqu","Sundays River Valley","Umzimvubu","Walter Sisulu","Winnie Madikizela-Mandela",
+  ],
+  "Free State": [
+    "Mangaung Metropolitan Municipality","Dihlabeng","Letsemeng","Kopanong","Mohokare",
+    "Masilonyana","Matjhabeng","Metsimaholo","Mafube","Naledi","Ngwathe",
+    "Nala","Nketoana","Phumelela","Setsoto","Tokologo","Tswelopele","Moqhaka","Mantsopa",
+    "Maluti-a-Phofung",
+  ],
+  Gauteng: [
+    "City of Johannesburg Metropolitan Municipality","City of Tshwane Metropolitan Municipality",
+    "City of Ekurhuleni Metropolitan Municipality","Emfuleni","Lesedi","Midvaal","Merafong City",
+    "Mogale City","Rand West City",
+  ],
+  "KwaZulu-Natal": [
+    "eThekwini Metropolitan Municipality","Alfred Duma","Big Five Hlabisa","Dannhauser","Dr Nkosazana Dlamini Zuma",
+    "Emadlangeni","eNdumeni","Inkosi Langalibalele","KwaDukuza","Mandeni","Maphumulo","Msinga",
+    "Mthonjaneni","Mtubatuba","Nkandla","Nongoma","Ray Nkonyeni","Richmond","The Msunduzi",
+    "Umhlabuyalingana","uMlalazi","uMngeni","uMshwathi","uMsinga","uMvoti","uPhongolo","Umzumbe",
+    "uMfolozi","uMhlabuyalingana","uMdoni","Endumeni","AbaQulusi","Amajuba",
+  ],
+  Limpopo: [
+    "Makhuduthamaga","Fetakgomo Tubatse","Elias Motsoaledi","Ephraim Mogale",
+    "Polokwane","Lepelle-Nkumpi","Molemole","Blouberg","Ba-Phalaborwa","Greater Giyani",
+    "Greater Letaba","Greater Tzaneen","Maruleng","Thulamela","Makhado","Musina",
+    "Collins Chabane","Mogalakwena","Lephalale","Modimolle-Mookgophong","Bela-Bela","Thabazimbi",
+  ],
+  Mpumalanga: [
+    "Bushbuckridge","Chief Albert Luthuli","Dipaleseng","Dr JS Moroka","Emakhazeni","Emalahleni",
+    "Govan Mbeki","Lekwa","Mbombela","Mkhondo","Msukaligwa","Nkomazi","Steve Tshwete",
+    "Thaba Chweu","Thembisile Hani","Victor Khanye",
+  ],
+  "Northern Cape": [
+    "Sol Plaatje","Thembelihle","Siyathemba","Renosterberg","Ubuntu","Emthanjeni","Karoo Hoogland",
+    "Kareeberg","Hantam","Kamiesberg","Khai-Ma","Nama Khoi","Richtersveld","Tsantsabane",
+    "Dawid Kruiper","Kai! Garib","Kgatelopele","Magareng","Phokwane","Ga-Segonyana",
+    "Gamagara","Joe Morolong",
+  ],
+  "North West": [
+    "Mahikeng","Moses Kotane","Rustenburg","Moretele","Madibeng","Kgetlengrivier",
+    "Ratlou","Tswaing","Ditsobotla","Ramotshere Moiloa","Greater Taung","Kagisano-Molopo",
+    "Mamusa","Lekwa-Teemane","JB Marks","Maquassi Hills",
+  ],
+  "Western Cape": [
+    "City of Cape Town Metropolitan Municipality","Beaufort West","Laingsburg","Prince Albert",
+    "Bitou","George","Hessequa","Kannaland","Knysna","Mossel Bay","Oudtshoorn",
+    "Theewaterskloof","Cape Agulhas","Overstrand","Swellendam","Bergrivier","Cederberg",
+    "Drakenstein","Langeberg","Matzikama","Saldanha Bay","Stellenbosch","Swartland","Witzenberg",
+  ],
+};
+
 export function getProvinceDistricts(province: string): readonly string[] {
   if (SOUTH_AFRICAN_PROVINCES.includes(province as SouthAfricanProvince)) {
     return SOUTH_AFRICAN_DISTRICTS[province as SouthAfricanProvince];

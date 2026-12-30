@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { SOUTH_AFRICAN_PROVINCES } from "../../lib/south-africa";
+import { SOUTH_AFRICAN_LOCAL_MUNICIPALITIES, SOUTH_AFRICAN_PROVINCES, type SouthAfricanProvince } from "../../lib/south-africa";
 import { useLocale } from "../LocaleProvider";
 
 interface TownOption {
@@ -46,6 +46,7 @@ export function CorridorPicker({
   const [customTown, setCustomTown] = useState(false);
   const [customTownName, setCustomTownName] = useState("");
   const [provinceName, setProvinceName] = useState(town.province);
+  const [municipalityName, setMunicipalityName] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -164,6 +165,12 @@ export function CorridorPicker({
         <label htmlFor="new-corridor-province">{t("corridor.provinceLabel")}</label>
         <select id="new-corridor-province" value={provinceName} onChange={(event) => setProvinceName(event.target.value)}>
           {SOUTH_AFRICAN_PROVINCES.map((province) => <option key={province} value={province}>{province}</option>)}
+        </select>
+        <label htmlFor="new-corridor-municipality">Municipality</label>
+        <select id="new-corridor-municipality" value={municipalityName} onChange={(event) => setMunicipalityName(event.target.value)}>
+          <option value="">Select municipality</option>
+          {(SOUTH_AFRICAN_LOCAL_MUNICIPALITIES[provinceName as SouthAfricanProvince] ?? []).map((municipality) =>
+            <option key={municipality} value={municipality}>{municipality}</option>)}
         </select>
       </>}
       <button type="submit" disabled={submitting}>{submitting ? t("corridor.submitting") : t("corridor.submitAction")}</button>

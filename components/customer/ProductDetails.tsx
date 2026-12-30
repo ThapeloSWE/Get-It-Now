@@ -16,6 +16,7 @@ interface ProductDetailsItem {
   price_minor: number;
   base_price_minor: number;
   image_url: string | null;
+  image_urls: string[] | null;
   category: string;
   requires_custom_quote: boolean | null;
   requires_buyer_collection: boolean | null;
@@ -27,6 +28,10 @@ export function ProductDetails({ item }: { item: ProductDetailsItem }) {
   const { addItem, items } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState("");
+  const [activeImage, setActiveImage] = useState(0);
+  const gallery = [item.image_url, ...(item.image_urls ?? [])]
+    .filter((value, index, values): value is string => Boolean(value) && values.indexOf(value) === index)
+    .slice(0, 5);
   const inCart = items.find((line) => line.catalogItemId === item.id)?.quantity ?? 0;
   const canAdd = item.vendor_status === "open" && inCart + quantity <= 99;
 
@@ -58,7 +63,23 @@ export function ProductDetails({ item }: { item: ProductDetailsItem }) {
     </nav>
     <article className="product-detail-card">
       <div className="product-detail-media">
-        <ProductImage imageUrl={item.image_url} name={item.name} category={item.category} />
+        {gallery.length > 0
+          ? <img className="product-detail-gallery-main" src={gallery[activeImage] ?? gallery[0]} alt={`${item.name} image ${activeImage + 1}`} />
+          : <ProductImage imageUrl={null} name={item.name} category={item.category} />}
+        {gallery.length > 1 && <>
+          <button type="button" className="product-gallery-arrow product-gallery-prev"
+            aria-label="Previous image" onClick={() => setActiveImage((current) => (current - 1 + gallery.length) % gallery.length)}>‹</button>
+          <button type="button" className="product-gallery-arrow product-gallery-next"
+            aria-label="Next image" onClick={() => setActiveImage((current) => (current + 1) % gallery.length)}>›</button>
+          <div className="product-gallery-thumbnails" aria-label="Product images">
+            {gallery.map((image, index) => <button type="button" key={image}
+              className={index === activeImage ? "active" : ""} aria-label={`View image ${index + 1}`}
+              aria-current={index === activeImage ? "true" : undefined}
+              onClick={() => setActiveImage(index)}>
+              <img src={image} alt="" />
+            </button>)}
+          </div>
+        </>}
       </div>
       <div className="product-detail-copy">
         <p className="admin-eyebrow">{item.category}</p>

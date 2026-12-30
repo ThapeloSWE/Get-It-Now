@@ -1,4 +1,4 @@
-const CACHE_VERSION = "get-it-v3";
+const CACHE_VERSION = "get-it-v5";
 const APP_CACHE = `${CACHE_VERSION}-app`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const VENDOR_CACHE = `${CACHE_VERSION}-vendors`;

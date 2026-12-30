@@ -15,6 +15,12 @@ export const MARKETPLACE_CATEGORIES = [
   "livestock",
   "braai_meat",
   "salons",
+  "clothes",
+  "catering",
+  "carwash",
+  "health",
+  "tyre",
+  "laundry",
 ] as const;
 
 export const MARKETPLACE_CATEGORY_IMAGES = {
@@ -22,6 +28,12 @@ export const MARKETPLACE_CATEGORY_IMAGES = {
   livestock: "/categories/livestock.jpg",
   braai_meat: "/categories/braai_meat.jpg",
   salons: "/services/barber.jpg",
+  clothes: "/categories/clothes.jpg",
+  catering: "/services/catering.jpg",
+  carwash: "/services/car-wash.jpg",
+  health: "/services/clinic.jpg",
+  tyre: "/services/tyre-repair.jpg",
+  laundry: "/services/laundry.jpg",
 } as const;
 
 export const MERCHANT_SUBSCRIPTION_MINOR = 0;

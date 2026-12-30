@@ -91,6 +91,7 @@ export function VendorDiscovery({ town = "Jane Furse", province = "Limpopo", sea
       { name:"Burgersfort", province:"Limpopo", latitude:-24.668, longitude:30.328 },
       { name:"Polokwane", province:"Limpopo", latitude:-23.9045, longitude:29.4689 },
       { name:"Makhado", province:"Limpopo", latitude:-23.0439, longitude:29.904 },
+      { name:"Waterval", province:"Limpopo", latitude:-23.0000, longitude:29.900 },
       { name:"Pretoria", province:"Gauteng", latitude:-25.7479, longitude:28.2293 },
       { name:"Johannesburg", province:"Gauteng", latitude:-26.2041, longitude:28.0473 },
       { name:"Potchefstroom", province:"North West", latitude:-26.7145, longitude:27.097 },

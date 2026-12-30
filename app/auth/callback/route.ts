@@ -6,7 +6,7 @@ import { getSafeInternalRedirect } from "../../../lib/auth/redirects";
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const url = new URL(request.url);
   const supabase = await createSupabaseServerClient();
-  const nextPath = getSafeInternalRedirect(url.searchParams.get("next"));
+  const nextPath = getSafeInternalRedirect(url.searchParams.get("next"), "/");
   const code = url.searchParams.get("code");
   if (!code) {
     return NextResponse.redirect(new URL("/login?error=auth", request.url));

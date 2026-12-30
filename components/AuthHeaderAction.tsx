@@ -13,9 +13,10 @@ export function AuthHeaderAction({ status, className }: { status: AuthStatus; cl
     setBusy(true);
     setError("");
     try {
-      const { error: signOutError } = await createSupabaseBrowserClient().auth.signOut({ scope: "local" });
-      if (signOutError) throw signOutError;
-      window.location.assign("/");
+      const response = await fetch("/api/account/sessions", { method: "POST" });
+      if (!response.ok) throw new Error("Server session could not be cleared.");
+      await createSupabaseBrowserClient().auth.signOut({ scope: "local" }).catch(() => undefined);
+      window.location.replace("/");
     } catch {
       setError("Could not sign out. Try again.");
       setBusy(false);

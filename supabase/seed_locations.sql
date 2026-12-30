@@ -133,6 +133,7 @@ insert into public.towns(district_code,municipality_id,province_code,name,latitu
  ('DC33',(select id from public.local_municipalities where district_code='DC33' and name='Greater Tzaneen'),'LP','Tzaneen',-23.8330,30.1630,false),
  ('DC34',(select id from public.local_municipalities where district_code='DC34' and name='Thulamela'),'LP','Thohoyandou',-22.9450,30.4840,false),
  ('DC34',(select id from public.local_municipalities where district_code='DC34' and name='Makhado'),'LP','Makhado',-23.0439,29.9040,false),
+ ('DC34',(select id from public.local_municipalities where district_code='DC34' and name='Makhado'),'LP','Waterval',-23.0000,29.9000,false),
  ('DC34',(select id from public.local_municipalities where district_code='DC34' and name='Musina'),'LP','Musina',-22.3480,30.0400,false),
  ('DC36',(select id from public.local_municipalities where district_code='DC36' and name='Mogalakwena'),'LP','Mokopane',-24.1850,29.0090,false)
 on conflict(province_code,name) do update set district_code=excluded.district_code,municipality_id=excluded.municipality_id,latitude=excluded.latitude,longitude=excluded.longitude,is_active_launch_corridor=excluded.is_active_launch_corridor;

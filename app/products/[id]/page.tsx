@@ -25,7 +25,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) notFound();
   const supabase = await createSupabaseServerClient();
   const { data: item, error } = await supabase.from("catalog_items")
-    .select("id,vendor_id,name,description,item_type,price_minor,is_available,image_url,category,requires_custom_quote,requires_buyer_collection,collection_type,preparation_state,livestock_class,item_weight_kg,is_fuel_bundle")
+    .select("id,vendor_id,name,description,item_type,price_minor,is_available,image_url,image_urls,category,requires_custom_quote,requires_buyer_collection,collection_type,preparation_state,livestock_class,item_weight_kg,is_fuel_bundle")
     .eq("id", id)
     .eq("is_available", true)
     .maybeSingle();

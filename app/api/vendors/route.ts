@@ -65,7 +65,7 @@ export async function GET(request: Request): Promise<Response> {
       return NextResponse.json({ vendors: [] }, { headers: { "cache-control": "public, max-age=60, stale-while-revalidate=300" } });
     }
     const { data: vendors, error: vendorError } = await supabase.from("vendors")
-      .select("id,display_name,district,banner_url,logo_url,vendor_type,operational_status,service_delivery_mode,payout_schedule,catalog_items(id,name,description,price_minor,item_type,volume_l,is_available,image_url,category,prep_time_minutes,requires_custom_quote,requires_buyer_collection,collection_type,preparation_state,livestock_class,item_weight_kg,is_fuel_bundle)")
+      .select("id,display_name,district,banner_url,logo_url,vendor_type,operational_status,service_delivery_mode,payout_schedule,catalog_items(id,name,description,price_minor,item_type,volume_l,is_available,image_url,image_urls,category,prep_time_minutes,requires_custom_quote,requires_buyer_collection,collection_type,preparation_state,livestock_class,item_weight_kg,is_fuel_bundle)")
       .in("id", ids)
       .eq("catalog_items.is_available", true)
       .eq("status", "active");

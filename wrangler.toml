@@ -2,11 +2,15 @@ name = "get-it-now"
 main = ".open-next/worker.js"
 compatibility_date = "2026-12-23"
 compatibility_flags = ["nodejs_compat"]
+preview_urls = false
 assets = { directory = ".open-next/assets", binding = "ASSETS" }
 
 [vars]
-NEXT_PUBLIC_SUPABASE_URL = ""
-NEXT_PUBLIC_SUPABASE_ANON_KEY = ""
+NEXT_PUBLIC_SUPABASE_URL = "https://qeptcyaiknbplwctkwob.supabase.co"
+NEXT_PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_dj8ExZWsoAry1gyrWSFdnA_mAaL2h-P"
+NEXT_PUBLIC_PLATFORM_MODE = "PRODUCTION_LIVE"
+PLATFORM_MODE = "PRODUCTION_LIVE"
+PAYMENTS_TEST_MODE = "false"
 
 # Set secrets with Wrangler rather than adding them to this file:
 # wrangler secret put SUPABASE_SERVICE_ROLE_KEY

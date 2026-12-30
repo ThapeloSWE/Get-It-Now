@@ -362,7 +362,8 @@ export function AccountDashboard({ email, phone, defaultTown, profile, addresses
     try {
       const response = await fetch("/api/account/sessions", { method: "POST" });
       if (!response.ok) throw new Error("Active sessions could not be signed out.");
-      window.location.assign("/login");
+      await createSupabaseBrowserClient().auth.signOut({ scope: "global" }).catch(() => undefined);
+      window.location.replace("/login");
     } catch (reason) {
       setMessage(reason instanceof Error ? reason.message : "Active sessions could not be signed out.");
     }

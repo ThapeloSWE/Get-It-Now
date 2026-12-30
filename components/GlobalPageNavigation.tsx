@@ -11,6 +11,14 @@ import { useTheme } from "./useTheme";
 import { AuthHeaderAction } from "./AuthHeaderAction";
 import { useAuthStatus } from "./useAuthStatus";
 
+interface SidebarCategory {
+  id: string;
+  slug: string;
+  name: string;
+  is_department: boolean;
+  parent_id: string | null;
+}
+
 const expandableGroups = [
   {
     id: "stores",
@@ -89,6 +97,7 @@ export function GlobalPageNavigation() {
   const [cartCount, setCartCount] = useState(0);
   const [search, setSearch] = useState("");
   const [town, setTown] = useState("Jane Furse");
+  const [marketplaceCategories, setMarketplaceCategories] = useState<SidebarCategory[]>([]);
   const towns = [
     { name:"Jane Furse", province:"Limpopo", latitude:-24.7603, longitude:29.8697 },
     { name:"Groblersdal", province:"Limpopo", latitude:-25.168, longitude:29.394 },
@@ -97,6 +106,7 @@ export function GlobalPageNavigation() {
     { name:"Burgersfort", province:"Limpopo", latitude:-24.668, longitude:30.328 },
     { name:"Polokwane", province:"Limpopo", latitude:-23.9045, longitude:29.4689 },
     { name:"Makhado", province:"Limpopo", latitude:-23.0439, longitude:29.904 },
+    { name:"Waterval", province:"Limpopo", latitude:-23.0000, longitude:29.900 },
     { name:"Pretoria", province:"Gauteng", latitude:-25.7479, longitude:28.2293 },
     { name:"Johannesburg", province:"Gauteng", latitude:-26.2041, longitude:28.0473 },
     { name:"Potchefstroom", province:"North West", latitude:-26.7145, longitude:27.097 },
@@ -176,6 +186,25 @@ export function GlobalPageNavigation() {
       const savedTown = window.localStorage.getItem("get-it-town");
       if (savedTown && towns.some((item) => item.name === savedTown)) setTown(savedTown);
     } catch {}
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetch("/api/taxonomy/categories", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => response.ok ? response.json() : [])
+      .then((payload: unknown) => {
+        if (!Array.isArray(payload)) return;
+        setMarketplaceCategories(payload.filter((item): item is SidebarCategory =>
+          typeof item === "object" && item !== null
+          && "id" in item && typeof item.id === "string"
+          && "slug" in item && typeof item.slug === "string"
+          && "name" in item && typeof item.name === "string"
+          && "is_department" in item && typeof item.is_department === "boolean"
+          && "parent_id" in item && (typeof item.parent_id === "string" || item.parent_id === null),
+        ));
+      })
+      .catch(() => setMarketplaceCategories([]));
+    return () => controller.abort();
   }, []);
 
   function selectTown(value: string) {
@@ -299,9 +328,32 @@ export function GlobalPageNavigation() {
                 {group.id === "account" && authStatus !== "signed-in"
                   ? <Link href="/login?next=%2Faccount" tabIndex={expanded ? 0 : -1}
                     onClick={() => setMenuOpen(false)}><span className="global-page-submenu-dot" aria-hidden="true" />Login to access your account</Link>
-                  : group.links.map(({ href, label }) => <Link href={href} key={`${href}:${label}`}
-                    aria-current={isActivePath(pathname, href) ? "page" : undefined} tabIndex={expanded ? 0 : -1}
-                    onClick={() => setMenuOpen(false)}><span className="global-page-submenu-dot" aria-hidden="true" />{label}</Link>)}
+                  : group.id === "stores"
+                    ? <>
+                     <Link href="/stores" tabIndex={expanded ? 0 : -1} onClick={() => setMenuOpen(false)}><span className="global-page-submenu-dot" aria-hidden="true" />All Stores</Link>
+                     {marketplaceCategories.filter((category) => !category.is_department).map((category) => <span key={category.id}>
+                       <Link href={`/categories/${category.slug}`} tabIndex={expanded ? 0 : -1}
+                         onClick={() => setMenuOpen(false)}><span className="global-page-submenu-dot" aria-hidden="true" />{category.name}</Link>
+                       {marketplaceCategories.filter((department) => department.parent_id === category.id).map((department) =>
+                         <Link className="global-page-submenu-department" href={`/categories/${category.slug}?department=${department.slug}`}
+                           key={department.id} tabIndex={expanded ? 0 : -1} onClick={() => setMenuOpen(false)}>
+                           <span className="global-page-submenu-dot" aria-hidden="true" />{department.name}
+                         </Link>)}
+                     </span>)}
+                     <Link href="/stores?sort=popular" tabIndex={expanded ? 0 : -1} onClick={() => setMenuOpen(false)}><span className="global-page-submenu-dot" aria-hidden="true" />Popular Stores</Link>
+                     <Link href="/stores?sort=nearby" tabIndex={expanded ? 0 : -1} onClick={() => setMenuOpen(false)}><span className="global-page-submenu-dot" aria-hidden="true" />Nearby Stores</Link>
+                    </>
+                    : group.id === "services"
+                     ? <>
+                       <Link href="/services" tabIndex={expanded ? 0 : -1} onClick={() => setMenuOpen(false)}><span className="global-page-submenu-dot" aria-hidden="true" />Available Services</Link>
+                       <Link href="/services?category=graphic" tabIndex={expanded ? 0 : -1} onClick={() => setMenuOpen(false)}><span className="global-page-submenu-dot" aria-hidden="true" />Graphic Designers</Link>
+                       <Link href="/services?category=catering" tabIndex={expanded ? 0 : -1} onClick={() => setMenuOpen(false)}><span className="global-page-submenu-dot" aria-hidden="true" />Catering</Link>
+                       <Link href="/services?category=lawyer" tabIndex={expanded ? 0 : -1} onClick={() => setMenuOpen(false)}><span className="global-page-submenu-dot" aria-hidden="true" />Legal Services</Link>
+                       <Link href="/account?section=bookings" tabIndex={expanded ? 0 : -1} onClick={() => setMenuOpen(false)}><span className="global-page-submenu-dot" aria-hidden="true" />My Bookings</Link>
+                     </>
+                     : group.links.map(({ href, label }) => <Link href={href} key={`${href}:${label}`}
+                       aria-current={isActivePath(pathname, href) ? "page" : undefined} tabIndex={expanded ? 0 : -1}
+                       onClick={() => setMenuOpen(false)}><span className="global-page-submenu-dot" aria-hidden="true" />{label}</Link>)}
               </div>
             </section>;
           })}

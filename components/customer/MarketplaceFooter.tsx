@@ -12,6 +12,9 @@ const serviceLinks = [
   ["services.categoryHealth", "health"],
   ["services.categoryLaundry", "laundry"],
   ["services.categoryTyre", "tyre"],
+  ["services.categoryCatering", "catering"],
+  ["services.categoryGraphic", "graphic"],
+  ["services.categoryLawyer", "lawyer"],
 ] as const;
 
 export function MarketplaceFooter() {
