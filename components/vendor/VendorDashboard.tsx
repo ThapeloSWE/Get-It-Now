@@ -471,6 +471,7 @@ export function VendorDashboard({ vendor, initialItems, initialOrders, role, isO
       imageUrl: String(form.get("imageUrl") ?? "").trim() || null,
       imageUrls: [2, 3, 4, 5].map((index) => String(form.get(`imageUrl${index}`) ?? "").trim()).filter(Boolean).slice(0, 4),
       category: form.get("category"),
+      departmentId: String(form.get("departmentId") ?? "").trim() || null,
       priceMinor: Math.round(Number(form.get("priceRand")) * 100),
       stockQty: String(form.get("stockQty") ?? "").trim() === "" ? null : Number(form.get("stockQty")),
       lowStockThreshold: Number(form.get("lowStockThreshold") ?? 5),
