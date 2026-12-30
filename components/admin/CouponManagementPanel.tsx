@@ -111,7 +111,7 @@ export function CouponManagementPanel() {
     <nav className="admin-tabs" role="tablist" aria-label="Coupon management">
       {(["overview","create","live","fraud","ledger"] as const).map((tab)=>
         <button type="button" role="tab" key={tab} aria-selected={active===tab}
-          onClick={()=>setActive(tab)}>{tab==="live"?"Live campaigns":tab==="fraud"?"Fraud & KYC":tab[0].toUpperCase()+tab.slice(1)}</button>)}
+          onClick={()=>setActive(tab)}>{tab==="live"?"Live campaigns":tab==="fraud"?"Fraud & KYC":tab.charAt(0).toUpperCase()+tab.slice(1)}</button>)}
     </nav>
     {active==="overview" && <div className="admin-stats">
       <article className="admin-total-card"><span>Active campaigns</span><strong>{data?.coupons.filter((coupon)=>coupon.status==="active").length??0}</strong></article>
