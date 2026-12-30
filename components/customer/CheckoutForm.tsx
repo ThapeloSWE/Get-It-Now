@@ -313,13 +313,19 @@ export function CheckoutForm() {
         setCouponMessage(code);
         return;
       }
-      if (!payload || typeof payload !== "object" || !("discount_minor" in payload)
-        || !Number.isSafeInteger(payload.discount_minor) || payload.discount_minor < 0) {
+      if (!payload || typeof payload !== "object") {
         setCouponMessage("The coupon returned an invalid discount.");
         return;
       }
-      setCouponDiscountMinor(payload.discount_minor);
-      setCouponMessage(`Coupon applied: -${money(payload.discount_minor)}`);
+      const couponPayload=payload as Record<string,unknown>;
+      if (typeof couponPayload.discount_minor !== "number"
+        || !Number.isSafeInteger(couponPayload.discount_minor)
+        || couponPayload.discount_minor < 0) {
+        setCouponMessage("The coupon returned an invalid discount.");
+        return;
+      }
+      setCouponDiscountMinor(couponPayload.discount_minor);
+      setCouponMessage(`Coupon applied: -${money(couponPayload.discount_minor)}`);
     } catch {
       setCouponMessage("The coupon could not be verified.");
     } finally {
