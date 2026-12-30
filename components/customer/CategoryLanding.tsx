@@ -99,7 +99,7 @@ export function CategoryLanding({ category }: { category: StoreCategory }) {
     };
     let savedTown="";
     try{savedTown=window.localStorage.getItem("get-it-town")||"";}catch{}
-    const location=knownLocations[savedTown]??knownLocations["Jane Furse"];
+    const location=knownLocations[savedTown]??{lat:-24.7603,lng:29.8697};
     void fetch(`/api/vendors?lat=${location.lat}&lng=${location.lng}`, { signal: controller.signal })
       .then(async (response) => {
         const payload: unknown = await response.json();
