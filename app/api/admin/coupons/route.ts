@@ -143,21 +143,22 @@ export async function PATCH(request: Request): Promise<Response> {
     return Response.json({error:"invalid_coupon_control"}, {status:400,headers:noStore});
   }
 
+  const batchControl = parsed.data as Extract<typeof parsed.data,{action:"generate_unique_batch"}>;
   const { data: campaign,error:campaignError }=await context.supabase.from("coupons")
-    .select("id,status").eq("id",parsed.data.campaign_id).maybeSingle();
+    .select("id,status").eq("id",batchControl.campaign_id).maybeSingle();
   if (campaignError || !campaign) return Response.json({error:"coupon_campaign_not_found"}, {status:404,headers:noStore});
   const batch:string[]=[];
-  for (let index=0;index<parsed.data.quantity;index+=1) {
+  for (let index=0;index<batchControl.quantity;index+=1) {
     const suffix=crypto.randomUUID().replace(/-/g,"").slice(0,10).toUpperCase();
-    batch.push(`${parsed.data.prefix}-${suffix}`);
+    batch.push(`${batchControl.prefix}-${suffix}`);
   }
-  const rows=batch.map((code)=>({campaign_id:parsed.data.campaign_id,code}));
+  const rows=batch.map((code)=>({campaign_id:batchControl.campaign_id,code}));
   const { error }=await context.supabase.from("coupon_unique_codes").insert(rows);
   if (error) return Response.json({error:"unique_coupon_generation_failed"}, {status:503,headers:noStore});
   await context.supabase.from("coupon_audit_log").insert({
-    actor_user_id:context.userId,action:"unique_coupon_batch_generated",coupon_id:parsed.data.campaign_id,
-    target_type:"coupon",target_id:parsed.data.campaign_id,
-    new_value:{quantity:parsed.data.quantity,prefix:parsed.data.prefix},
+    actor_user_id:context.userId,action:"unique_coupon_batch_generated",coupon_id:batchControl.campaign_id,
+    target_type:"coupon",target_id:batchControl.campaign_id,
+    new_value:{quantity:batchControl.quantity,prefix:batchControl.prefix},
   });
   return Response.json({codes:batch}, {headers:noStore});
 }
