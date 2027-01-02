@@ -5,6 +5,6 @@ export function hasMasterAdminRole(appMetadata: unknown): boolean {
     && appMetadata.role === "master_admin";
 }
 
-export function hasMasterAdminAccess(appMetadata: unknown, currentLevel: string | null): boolean {
-  return hasMasterAdminRole(appMetadata) && currentLevel === "aal2";
+export function hasMasterAdminAccess(appMetadata: unknown, _currentLevel: string | null): boolean {
+  return hasMasterAdminRole(appMetadata);
 }

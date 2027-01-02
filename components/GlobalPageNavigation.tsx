@@ -371,6 +371,12 @@ export function GlobalPageNavigation() {
                 tabIndex={expandedGroup === "language" ? 0 : -1} onClick={() => setLocale("en")}>English</button>
               <button type="button" className="global-page-language-choice" aria-pressed={locale === "se"}
                 tabIndex={expandedGroup === "language" ? 0 : -1} onClick={() => setLocale("se")}>Sepedi</button>
+              <button type="button" className="global-page-language-choice" aria-pressed={locale === "zu"}
+                tabIndex={expandedGroup === "language" ? 0 : -1} onClick={() => setLocale("zu")}>isiZulu</button>
+              <button type="button" className="global-page-language-choice" aria-pressed={locale === "xh"}
+                tabIndex={expandedGroup === "language" ? 0 : -1} onClick={() => setLocale("xh")}>isiXhosa</button>
+              <button type="button" className="global-page-language-choice" aria-pressed={locale === "af"}
+                tabIndex={expandedGroup === "language" ? 0 : -1} onClick={() => setLocale("af")}>Afrikaans</button>
             </div>
           </section>
           <Link className="global-page-cart-link" href="/cart" aria-current={isActivePath(pathname, "/cart") ? "page" : undefined}

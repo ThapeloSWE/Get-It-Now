@@ -30,6 +30,10 @@ export function CartSummary() {
       {items.length === 0
         ? <p style={{ color: "var(--muted)" }}>Your cart is empty.</p>
         : <p style={{ color: "var(--muted)" }}>{vendors.size} vendor pickup{vendors.size === 1 ? "" : "s"}</p>}
+      {vendors.size > 1 && <p className="card" style={{ padding: 10, marginBottom: 12 }}>
+        <strong>Group / multi-store order</strong><br />
+        <span style={{ color: "var(--muted)", fontSize: 14 }}>Each store stays separately trackable while checkout combines delivery and payment accounting.</span>
+      </p>}
       {items.length > 0 && <section className="multi-node-route" aria-label="Pickup stop sequence">
         <div className="multi-node-heading"><h3>Multi-node route</h3><span>{stopCount} STOP{stopCount === 1 ? "" : "S"}</span></div>
         <div className="multi-node-line">

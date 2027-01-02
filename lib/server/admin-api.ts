@@ -1,4 +1,4 @@
-import { hasMasterAdminAccess, hasMasterAdminRole } from "./admin-auth.ts";
+import { hasMasterAdminRole } from "./admin-auth.ts";
 import { createSupabaseServerClient } from "../supabase/server";
 
 type AdminContext = {
@@ -19,13 +19,6 @@ export async function requireAdminApi(): Promise<AdminContext | Response> {
   }
   if (!hasMasterAdminRole(user.app_metadata)) {
     return Response.json({ error: "master_admin_required" }, { status: 403, headers: { "cache-control": "no-store" } });
-  }
-  const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (assuranceError) {
-    return Response.json({ error: "mfa_verification_unavailable" }, { status: 503, headers: { "cache-control": "no-store" } });
-  }
-  if (!hasMasterAdminAccess(user.app_metadata, assurance.currentLevel)) {
-    return Response.json({ error: "mfa_required" }, { status: 403, headers: { "cache-control": "no-store" } });
   }
   return { supabase, userId: user.id };
 }

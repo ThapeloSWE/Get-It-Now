@@ -369,6 +369,25 @@ export function AccountDashboard({ email, phone, defaultTown, profile, addresses
     }
   }
 
+  async function sendPasswordReset() {
+    setSaving(true);
+    setMessage("");
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const callback = new URL("/auth/callback", "https://getitnow.org.za");
+      callback.searchParams.set("next", "/account?section=security");
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: callback.toString(),
+      });
+      if (error) throw error;
+      setMessage("A password reset link has been sent to your email.");
+    } catch (reason) {
+      setMessage(reason instanceof Error ? reason.message : "Password reset could not be started.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return <div className="portal-grid account-dashboard-grid">
     <nav className="portal-card account-tabs" aria-label="Buyer account sections">
       <div className="account-tabs-heading">
@@ -567,6 +586,9 @@ export function AccountDashboard({ email, phone, defaultTown, profile, addresses
         <div className="profile-security-actions">
           <button type="button" onClick={() => exportData("json")}>Export data (JSON)</button>
           <button type="button" onClick={() => exportData("csv")}>Export data (CSV)</button>
+          <button type="button" disabled={saving || !email} onClick={() => void sendPasswordReset()}>
+            {saving ? "Sending…" : "Send password reset email"}
+          </button>
           <button type="button" onClick={() => void signOutAllSessions()}>Sign out all devices</button>
           <button className="profile-delete-action" type="button" disabled={deletingAccount} onClick={() => void requestAccountDeletion()}>
             {deletingAccount ? "Submitting…" : "Request account deletion"}

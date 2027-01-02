@@ -29,10 +29,7 @@ export function AccountAccessForm({
   const [error, setError] = useState(hasAuthError ? t("auth.initialError") : "");
 
   function callbackUrl(path: string) {
-    const origin = process.env.NODE_ENV === "production"
-      ? "https://getitnow.org.za"
-      : window.location.origin;
-    const callback = new URL("/auth/callback", origin);
+    const callback = new URL("/auth/callback", "https://getitnow.org.za");
     callback.searchParams.set("next", path);
     return callback.toString();
   }

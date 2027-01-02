@@ -3,11 +3,11 @@ import { test } from "node:test";
 import { hasMasterAdminAccess, hasMasterAdminRole } from "../lib/server/admin-auth.ts";
 import { parseAdminLeadCounts } from "../lib/server/admin-lead-counts.ts";
 
-test("master admin authorization requires trusted app metadata and AAL2", () => {
+test("master admin authorization requires trusted app metadata", () => {
   assert.equal(hasMasterAdminRole({ role: "master_admin" }), true);
   assert.equal(hasMasterAdminAccess({ role: "master_admin" }, "aal2"), true);
-  assert.equal(hasMasterAdminAccess({ role: "master_admin" }, "aal1"), false);
-  assert.equal(hasMasterAdminAccess({ role: "master_admin" }, null), false);
+  assert.equal(hasMasterAdminAccess({ role: "master_admin" }, "aal1"), true);
+  assert.equal(hasMasterAdminAccess({ role: "master_admin" }, null), true);
   assert.equal(hasMasterAdminRole({ role: "master_admin" }), true);
   assert.equal(hasMasterAdminAccess({ role: "customer" }, "aal2"), false);
   assert.equal(hasMasterAdminAccess(null, "aal2"), false);

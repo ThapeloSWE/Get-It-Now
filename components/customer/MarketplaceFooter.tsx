@@ -96,9 +96,11 @@ export function MarketplaceFooter() {
         <p className="marketplace-footer-wordmark" aria-hidden="true">GET IT NOW</p>
         <div className="marketplace-footer-legal">
           <span>{t("footer.copyright")}</span>
-          <Link href="/help">{t("footer.faq")}</Link>
-          <span>Terms and Conditions</span>
-          <Link href="/help#safety">Privacy Policy</Link>
+          <Link href="/legal/privacy">Privacy</Link>
+          <Link href="/legal/terms">Terms</Link>
+          <Link href="/legal/refund">Refund</Link>
+          <Link href="/legal/delivery">Delivery</Link>
+          <Link href="/legal/popia-paia">POPIA / PAIA</Link>
           <a href="#top">{t("footer.backToTop")} ↑</a>
         </div>
       </div>
